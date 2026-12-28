@@ -1,0 +1,15 @@
+# Local work area: backups, downloads, game data dumps, tools, logs, screenshots
+.work/
+
+# Build output
+bin/
+obj/
+dist/
+release/
+
+# Editors and Python
+.vs/
+.vscode/
+*.user
+__pycache__/
+*.pyc
