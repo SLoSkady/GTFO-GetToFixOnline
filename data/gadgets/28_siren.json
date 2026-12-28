@@ -1,0 +1,19 @@
+{
+  "id": 47128,
+  "name": "Stalwart Siren",
+  "hud": "Шумовая приманка",
+  "description": "Воет, как сорванный замок. Проснувшиеся враги в пятнадцати метрах бегут ломать ее и не трогают вас, пока их не ранят или не подойдут вплотную. На экране секунды работы: чем больше врагов вокруг, тем быстрее они тают. Гиганты ведутся, танк, мамка и летуны нет.",
+  "slot": "tool",
+  "prototype": "Шумовая граната-приманка",
+  "mechanics": "Свой код: хост ведет проснувшихся врагов в 15 м к приманке. Секунда работы стоит 3 единицы заряда, каждый враг рядом ускоряет расход на 20 %",
+  "role": "Передышка для двоих: перезарядиться, поднять напарника, собрать толпу под гранату или мину",
+  "price": "Сама урона не наносит, раненый враг сразу возвращается к вам, толпу держит секунд пятнадцать",
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 10.526, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "category": { "parent": 12 },
+  "parts": {
+    "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 9, "Palette": 3, "DecalA": 27, "DecalB": 27,
+    "FrontPart": 15, "ToolMainPart": 9, "ToolTargetingPart": 1, "ToolScreenPart": 2
+  },
+  "etc": { "sentry": { "DeployTime": 1.0, "PlacementTime": 0.5, "PickupTime": 0.5 } },
+  "own": { "kind": "lure", "radius": 15.0, "tick": 0.5, "amount": 0.2, "pause": 2.5, "color": "#FF3C5AFF", "sound": "HACKING_PUZZLE_LOCK_ALARM", "take": "Поднять приманку", "put": "Установить приманку" }
+}

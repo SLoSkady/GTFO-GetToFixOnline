@@ -1,0 +1,18 @@
+{
+  "id": 47129,
+  "name": "MACO Grapnel",
+  "hud": "Крюк-кошка",
+  "description": "Наведите на пол или край площадки в двадцати метрах и нажмите «Использовать»: трос подтянет вас туда за секунду, приземление не ранит. Цепляется только там, куда можно дойти и пешком. Посадка громкая, спящие рядом ее слышат.",
+  "slot": "tool",
+  "prototype": "Крюк-кошка",
+  "mechanics": "Свой код: подтягивает игрока к точке до 20 м со скоростью 14 м/с. Стены и закрытые двери держат",
+  "role": "Уйти от толпы, быстро подняться на площадку, добежать до упавшего напарника",
+  "price": "Врагам ничего не делает, десять бросков на полный заряд, посадку слышат спящие",
+  "blocks": { "Item": { "parent": 37, "set": { "ClassAmmoCostFactor": 15.0 } } },
+  "category": { "parent": 13 },
+  "parts": {
+    "BaseItem": 47129, "ItemFPSSettings": 14, "Pattern": 13, "Palette": 15, "DecalA": 18, "DecalB": 18,
+    "ToolMainPart": 12, "ToolGripPart": 5, "ToolTargetingPart": 2, "ToolScreenPart": 8
+  },
+  "own": { "kind": "hook", "radius": 20.0, "speed": 14.0, "hold": 0.15, "sound": "DECOYCANTHROW, DECOYCANBOUNCEHARD", "put": "Зацепиться" }
+}

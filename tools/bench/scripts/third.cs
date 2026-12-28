@@ -42,5 +42,7 @@ public static class Script
             Util.Shot(arg + "_third");
             yield return 0.4f;
         }
+        foreach (PlayerAgent each in PlayerManager.PlayerAgentsInLevel) // без разума бот потом не падает и ломает другие проверки
+            if (each != null && each.Owner.IsBot) each.GetComponent<PlayerAIBot>()?.SetEnabled(true);
     }
 }

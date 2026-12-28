@@ -20,7 +20,7 @@ internal static class MineTools
         Gadgets.Guard("Гаджет " + data.Id, () =>
         {
             if (data.Kind == "mine") __instance.m_mineIdToSpawn = data.Spawn;
-            if (data.Kind == "revive") __instance.m_interactPlaceItem.InteractDuration = data.Hold;
+            if (data.Kind is "revive" or "hook") __instance.m_interactPlaceItem.InteractDuration = data.Hold;
         });
     }
 

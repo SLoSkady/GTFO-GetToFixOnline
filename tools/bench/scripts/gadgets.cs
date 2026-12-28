@@ -178,7 +178,9 @@ public static class Script
     // Мина смотрит вдоль коридора: ставим на стенку невозможно, поэтому берём пол и луч вдоль линии создаём взглядом в стену конца
     private static IEnumerator Sector()
     {
-        // Мина крепится к стене и бьёт поперёк, расстояние считаем от мины
+        // Мина крепится к стене и бьёт поперёк, расстояние считаем от мины. Бот проходит через луч и подрывает её раньше времени
+        World.NoBots();
+        yield return 1f;
         World.LongWall(_from, _way, out Vector3 wall, out Vector3 normal, out float best);
         Bench.Log($"  стена найдена, перед ней свободно {best:0.0} м");
         World.Place(World.Floor(wall + normal * 1.2f), -normal);
@@ -197,7 +199,8 @@ public static class Script
         yield return 0.3f;
         var trigger = World.Spawn(13, World.Floor(at + way * 6), -way, AgentMode.Agressive); // этот пересекает луч
         yield return 0.2f;
-        mine.WantItemAction(World.Me, SyncedItemAction_New.Trigger);
+        if (mine == null || !mine.gameObject.activeInHierarchy || all.Values.Any(e => !e.Alive)) Bench.Log($"  МИНА СРАБОТАЛА РАНЬШЕ ВРЕМЕНИ, урон ниже считать нельзя (убито {all.Values.Count(e => !e.Alive)})");
+        else mine.WantItemAction(World.Me, SyncedItemAction_New.Trigger);
         yield return 0.35f;
         Util.Shot("sector_boom");
         yield return 1.2f;

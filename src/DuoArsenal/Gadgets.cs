@@ -18,28 +18,33 @@ public static class Gadgets
     public sealed class Data
     {
         public uint Id { get; set; }
-        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой;
+        /// <summary>heal, ammo, sonar, lure: предметы на полу; revive: дефибриллятор; hook: крюк-кошка; mine: мина с другой начинкой;
         /// shield: складной щит; breach: лом для дверей; noflash: выстрел без вспышки.</summary>
         public string Kind { get; set; } = "";
         public float Radius { get; set; }
         /// <summary>Раз во сколько секунд предмет работает.</summary>
         public float Tick { get; set; } = 1;
-        /// <summary>Доля здоровья или патронов за один раз. Один процент стоит одну единицу на экране предмета.</summary>
+        /// <summary>Доля здоровья или патронов за один раз. Один процент стоит одну единицу на экране предмета.
+        /// У приманки: на сколько быстрее тает заряд от каждого врага рядом.</summary>
         public float Amount { get; set; }
         /// <summary>До какой доли здоровья лечит.</summary>
         public float Cap { get; set; } = 1;
         public float Angle { get; set; } = 180;
         public float Hold { get; set; } = 0.5f;
+        /// <summary>Метров в секунду.</summary>
+        public float Speed { get; set; }
         public uint Spawn { get; set; }
         /// <summary>Сколько раз двери засчитывается один удар.</summary>
         public int Hits { get; set; } = 1;
         public string Color { get; set; } = "#FFFFFFFF";
         /// <summary>Имена звуковых событий игры через запятую, звучат вместе.</summary>
         public string Sound { get; set; } = "";
+        /// <summary>Как часто звук повторяется, пока предмет на полу работает.</summary>
+        public float Pause { get; set; } = 5;
         public string Take { get; set; } = "";
         public string Put { get; set; } = "";
 
-        public bool OnFloor => Kind is "heal" or "ammo" or "sonar";
+        public bool OnFloor => Kind is "heal" or "ammo" or "sonar" or "lure";
         public Color Light => ColorUtility.TryParseHtmlString(Color, out Color c) ? c : UnityEngine.Color.white;
         internal void Play(CellSoundPlayer player)
         {
@@ -59,7 +64,9 @@ public static class Gadgets
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
         foreach (Data item in JsonSerializer.Deserialize<List<Data>>(File.ReadAllText(file), options)) All[item.Id] = item;
         harmony.PatchAll(typeof(Station));
+        harmony.PatchAll(typeof(Lure));
         harmony.PatchAll(typeof(MineTools));
+        harmony.PatchAll(typeof(Hook));
         harmony.PatchAll(typeof(Shield));
         Shield.SpareFromProjectiles(harmony);
         harmony.PatchAll(typeof(Breach));

@@ -9,7 +9,7 @@ using UnityEngine;
 namespace DuoArsenal;
 
 /// <summary>
-/// Медмаяк, патронный ящик и сонар. Это турель, которая не ищет врагов и не стреляет, а раз в секунду работает на игроков рядом.
+/// Медмаяк, патронный ящик, сонар и приманка. Это турель, которая не ищет врагов и не стреляет, а раз в секунду делает свою работу.
 /// Установка, подъём, заряд, пополнение набором и показ у напарника остаются от турели, их сеть уже есть в игре.
 /// Работает только хост: он один меняет здоровье и патроны и рассылает их теми же сообщениями, что и сама игра.
 /// </summary>
@@ -67,6 +67,13 @@ internal static class Station
     private static void Serve(SentryGunInstance gun, Gadgets.Data data)
     {
         float percent = gun.CostOfBullet; // цена одного процента (для сонара: одного сигнала)
+        if (data.Kind == "lure")
+        {
+            // Единица на экране это секунда работы, пока у приманки никого нет
+            if (gun.m_ammo < percent) Lure.Stop(gun);
+            else gun.m_ammo = Mathf.Max(0, gun.m_ammo - Lure.Work(gun, data) * percent * data.Tick);
+            return;
+        }
         if (percent <= 0 || gun.m_ammo < percent) return;
         Vector3 from = gun.transform.position + Vector3.up * 0.6f;
         if (data.Kind == "sonar")
@@ -142,7 +149,7 @@ internal static class Station
                 state.BusyUntil = Clock.Time + 1.3f;
                 if (Clock.Time >= state.NextSound)
                 {
-                    state.NextSound = Clock.Time + 5;
+                    state.NextSound = Clock.Time + data.Pause;
                     data.Play(__instance.Sound);
                 }
             }
@@ -177,7 +184,11 @@ internal static class Station
     }
 
     [HarmonyPatch(typeof(SentryGunInstance), nameof(SentryGunInstance.OnDestroy)), HarmonyPrefix]
-    private static void Forget(SentryGunInstance __instance) => States.Remove(__instance.GetInstanceID());
+    private static void Forget(SentryGunInstance __instance)
+    {
+        States.Remove(__instance.GetInstanceID());
+        Gadgets.Guard("Уборка приманки", () => Lure.Stop(__instance));
+    }
 
     private static State Of(SentryGunInstance gun)
     {
