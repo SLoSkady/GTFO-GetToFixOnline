@@ -1,8 +1,8 @@
 {
   "name": "DuoArsenal",
-  "version_number": "0.10.0",
+  "version_number": "0.11.0",
   "website_url": "https://github.com/SLoSkady/GTFO-GetToFixOnline",
-  "description": "13 guns, 2 melee weapons and 8 gadgets on top of Arsenality, balanced for two players without bots. Every player needs the same version.",
+  "description": "13 guns, 2 melee weapons and 10 gadgets on top of Arsenality, balanced for two players without bots. Every player needs the same version.",
   "dependencies": [
     "BepInEx-BepInExPack_GTFO-3.2.4",
     "GTFOModding-GTFO_API-0.6.1",

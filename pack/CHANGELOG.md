@@ -2,6 +2,12 @@
 
 Both players need the same version.
 
+## 0.11.0
+- New gadget: **Stalwart Siren**, a noise decoy. Awake enemies within 15 m run to it and beat it instead of you: about 25 seconds against
+  six strikers on a full charge. Sleepers do not wake up. Bosses, flyers and enemies you have just wounded do not care about it.
+- New gadget: **MACO Grapnel**, a grappling hook. It pulls you up to 20 m in about a second and the landing does not hurt.
+  It only holds in places that can also be reached on foot, so it does not skip locked doors.
+
 ## 0.10.0
 - New gadget: **Kovac Bastion**, a folding shield that blocks a doorway. Three on a full charge, a picked up shield gives the charge back.
 - Fixed: the Krieger GL6 grenade launcher fired and reloaded without a sound.

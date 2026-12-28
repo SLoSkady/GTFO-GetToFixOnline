@@ -20,7 +20,7 @@ internal static class Lure
 {
     private const float Reach = 1.7f, Crowd = 2.6f; // ближе первого числа враг останавливается, ближе второго уже может ударить
     private const float Notice = 3; // игрока ближе трёх метров враг замечает
-    private const float Boss = 200; // здоровье: танк, мамка и снэтчер крепче, гиганты слабее
+    private const float Boss = 200; // здоровье: танк, мамка и паунсер крепче, гиганты слабее
     private const float HurtMemory = 30, NoticeMemory = 5;
 
     private sealed class Captive

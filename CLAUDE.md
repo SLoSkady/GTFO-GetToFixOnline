@@ -28,7 +28,7 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
 - Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
   `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,
-  `gadgets`, `shield`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
+  `gadgets`, `shield`, `lure`, `hook`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
 - The user tests with `tools/dev.cmd`. New version: raise it in `pack/manifest.json`, write `pack/CHANGELOG.md`, build, GitHub release with the zip.
 
 ## Traps already found
@@ -43,6 +43,10 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
   Before patching a very short method check that its address is its own.
 - A C# delegate that returns a string (`m_updateInteractionMessage`) crashed the game: set `InteractionMessage` instead.
 - Things on the floor are removed with `ItemReplicationManager.DeSpawn` on the host. `Object.Destroy` breaks the level snapshots.
+- The NavMesh also covers scenery nobody can reach (17 m up). A landing spot must pass `NavMesh.CalculatePath` == `PathComplete`:
+  closed doors cut the path, so this also stops skipping locked zones.
+- An enemy led by our own code needs `m_navMeshAgent.isStopped = false` when it is released, or it stands there forever.
+- A bot with its AI switched off is never downed, and a walking bot sets off mines: both once looked like broken gadgets.
 - `AIG_CourseNode.GetEnemiesInNodes(node, 1, list)` looks only into the same room, 2 adds the neighbours.
 - Test runs have the volume at 0 and the sound engine drops silent voices: a sound that "does not play" there proves nothing.
   Audio set 28 (flare gun) is empty, a gun with it is mute.

@@ -27,7 +27,8 @@ SAVES = Path(os.environ["USERPROFILE"]) / "AppData" / "LocalLow" / "10 Chambers 
 SETTINGS = SAVES / "GTFO_Settings.txt"
 STATE = ROOT / ".work" / "state"
 KEEP = ("GTFO_Settings.txt", "GTFO_Favorites.txt", "GTFO_BotFavorites.txt")  # the game rewrites these during tests
-MENU = r"CHANGE STATE FROM ?:? ?\w+ TO ?:? ?NoLobby"
+# The title screen: from there on the game waits for a key press
+MENU = r"CHANGE STATE FROM ?:? ?\w+ TO ?:? ?Offline"
 
 
 def game_running() -> bool:
@@ -101,7 +102,7 @@ def main() -> int:
     parser.add_argument("profile")
     parser.add_argument("--until", default=MENU)
     parser.add_argument("--max", type=float, default=100)
-    parser.add_argument("--after", type=float, default=3)
+    parser.add_argument("--after", type=float, default=15)
     parser.add_argument("--bench", action="store_true")
     parser.add_argument("--play", action="store_true")
     args = parser.parse_args(argv)

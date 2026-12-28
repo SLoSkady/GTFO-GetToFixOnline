@@ -3,7 +3,7 @@
 A mod setup for playing **GTFO** as a duo without bots, in private lobbies. Two parts:
 
 1. **Fixes**: a checked list of community mods that repair enemy sync, shooter projectiles and melee hits.
-2. **DuoArsenal**: our own pack of 13 guns, 2 melee weapons and 8 gadgets that is added on top of
+2. **DuoArsenal**: our own pack of 13 guns, 2 melee weapons and 10 gadgets that is added on top of
    [Arsenality](https://thunderstore.io/c/gtfo/p/W33B/Arsenality/) without changing it.
 
 The ready pack for r2modman is on the [releases page](https://github.com/SLoSkady/GTFO-GetToFixOnline/releases).
