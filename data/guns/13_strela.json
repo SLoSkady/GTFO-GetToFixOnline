@@ -8,6 +8,7 @@
   "mechanics": "EWC Projectile + Silence: тихий болт летит 85 м/с, на дальней дистанции нужно упреждение",
   "role": "Бесшумный тяжелый выстрел: скаут падает от одного попадания в тело",
   "price": "Один болт в магазине, болт летит заметно медленнее пули, шестнадцать выстрелов на весь запас",
+  "blocks": { "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PrecisionMechA2D", "melee_knife_swish_heavy"], "eventOnSemiFire3D": ["PrecisionMechA3D", "melee_knife_swish_heavy"] } } },
   "archetype": {
     "parent": 29,
     "set": {
@@ -18,7 +19,7 @@
   },
   "category": { "parent": 34 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 40, "MuzzleFlash": 1, "ShellCasing": 5,
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 47113, "MuzzleFlash": 1, "ShellCasing": 5,
     "Pattern": 9, "Palette": 3, "DecalA": 33, "DecalB": 33,
     "FrontPart": 40, "ReceiverPart": 10, "StockPart": 1, "SightPart": 21, "FlashlightPart": 3
   },

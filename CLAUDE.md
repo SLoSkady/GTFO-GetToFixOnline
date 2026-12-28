@@ -28,7 +28,7 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
 - Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
   `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,
-  `gadgets`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `quit`. One script at a time: they share the player.
+  `gadgets`, `shield`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
 - The user tests with `tools/dev.cmd`. New version: raise it in `pack/manifest.json`, write `pack/CHANGELOG.md`, build, GitHub release with the zip.
 
 ## Traps already found
@@ -39,6 +39,13 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
   in the partner's hands: use a real one plus `"own": {"kind": "noflash"}`.
 - EWC `ThickBullet` with `HitSizeFriendly` loses the shot when the partner stands inside the shooter: use `Projectile` instead.
 - Doors take damage by the kind of hit, not by the number of the weapon (`Breach.cs`).
+- The game merges methods with the same machine code (all `BarrierDamage.IDamageable_*Damage` are one): a patch on one of them catches all.
+  Before patching a very short method check that its address is its own.
+- A C# delegate that returns a string (`m_updateInteractionMessage`) crashed the game: set `InteractionMessage` instead.
+- Things on the floor are removed with `ItemReplicationManager.DeSpawn` on the host. `Object.Destroy` breaks the level snapshots.
+- `AIG_CourseNode.GetEnemiesInNodes(node, 1, list)` looks only into the same room, 2 adds the neighbours.
+- Test runs have the volume at 0 and the sound engine drops silent voices: a sound that "does not play" there proves nothing.
+  Audio set 28 (flare gun) is empty, a gun with it is mute.
 
 ## Code conventions
 - C# comments in Russian, one header comment per class; commits in English with the attribution line from the system reminder.

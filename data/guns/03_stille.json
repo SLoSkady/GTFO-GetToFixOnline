@@ -8,6 +8,7 @@
   "mechanics": "EWC Silence: выстрел не будит спящих",
   "role": "Стелс: головы спящих и скаутов",
   "price": "Мало патронов, слаб против гигантов и в волнах",
+  "blocks": { "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PistolNoiseA3D", "BurstRifle1shotMechC2D"], "eventOnSemiFire3D": ["PistolNoiseA3D", "BurstRifle1shotMechA3D"] } } },
   "archetype": {
     "parent": 1,
     "set": {
@@ -18,7 +19,7 @@
   },
   "category": { "parent": 1 },
   "parts": {
-    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 40, "MuzzleFlash": 1, "ShellCasing": 5,
+    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 47103, "MuzzleFlash": 1, "ShellCasing": 5,
     "Pattern": 9, "Palette": 8, "DecalA": 10, "DecalB": 10,
     "FrontPart": 24, "ReceiverPart": 9, "StockPart": 3, "SightPart": 21, "MagPart": 20, "FlashlightPart": 5
   },

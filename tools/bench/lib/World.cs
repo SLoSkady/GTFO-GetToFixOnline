@@ -78,7 +78,7 @@ public static class World
     public static IEnumerator NeedBot()
     {
         if (Bot() != null) yield break;
-        for (int i = 1; i < 4; i++) SNetwork.SNet.Slots.SetSlotPermission(i, SNetwork.SNet_PlayerSlotManager.SlotPermission.Bot);
+        SNetwork.SNet.Slots.SetSlotPermission(1, SNetwork.SNet_PlayerSlotManager.SlotPermission.Bot); // одного хватает, лишние лезут в кадр
         for (int i = 0; i < 150 && Bot() == null; i++) yield return 0.1f;
         if (Bot() == null) throw new Exception("Бот не появился");
         yield return 2f;

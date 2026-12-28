@@ -14,5 +14,5 @@
     "BaseItem": 47125, "ItemFPSSettings": 14, "Pattern": 12, "Palette": 9, "DecalA": 27, "DecalB": 27,
     "ToolMainPart": 12, "ToolGripPart": 3, "ToolDeliveryPart": 3, "ToolTargetingPart": 3, "ToolScreenPart": 3
   },
-  "own": { "kind": "revive", "radius": 4.0, "angle": 35, "hold": 0.4, "sound": "PLAYER_REVIVED_1ST_PERSON", "put": "Разряд: поднять" }
+  "own": { "kind": "revive", "radius": 4.0, "angle": 35, "hold": 0.4, "sound": "WELD_SPARK, IMPLANTSMALLPERSONALSHIELDDEFLECT", "put": "Разряд: поднять" }
 }

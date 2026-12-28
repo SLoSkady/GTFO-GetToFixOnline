@@ -8,6 +8,7 @@
   "mechanics": "EWC Projectile + Explosive: граната летит дугой, взрыв 32 в центре и 6 на краю 5,5 м, задевает своих",
   "role": "Взрыв по толпе: убивает плотную группу страйкеров",
   "price": "Ранит стрелка и напарника, шесть гранат, перезарядка пять секунд, будит всю зону",
+  "blocks": { "WeaponAudio": { "parent": 4, "set": { "eventOnSemiFire2D": ["FlareGunFire", "shotgun_kick_a_2D", "ShotgunMechB"], "eventOnSemiFire3D": ["FlareGunFire", "RevolverNoiseB3D", "ShotgunMechC3D"] } } },
   "archetype": {
     "parent": 37,
     "set": {
@@ -18,7 +19,7 @@
   },
   "category": { "parent": 6 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 46, "AudioSetting": 28, "MuzzleFlash": 4, "ShellCasing": 4,
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 46, "AudioSetting": 47111, "MuzzleFlash": 4, "ShellCasing": 4,
     "Pattern": 15, "Palette": 12, "DecalA": 30, "DecalB": 30,
     "FrontPart": 47, "ReceiverPart": 12, "StockPart": 9, "SightPart": 42, "MagPart": 4, "FlashlightPart": 2
   },

@@ -143,7 +143,7 @@ internal static class Station
                 if (Clock.Time >= state.NextSound)
                 {
                     state.NextSound = Clock.Time + 5;
-                    if (data.SoundId != 0) __instance.Sound?.Post(data.SoundId);
+                    data.Play(__instance.Sound);
                 }
             }
             if (charge != state.LastCharge && __instance.m_screen != null && __instance.CostOfBullet > 0)

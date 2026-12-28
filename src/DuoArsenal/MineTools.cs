@@ -60,7 +60,7 @@ internal static class MineTools
             if (patient == null) return;
             AgentReplicatedActions.PlayerReviveAction(patient, owner, owner.Position);
             PlayerBackpackManager.LocalBackpack.AmmoStorage.UpdateBulletsInPack(AmmoType.Class, -1);
-            if (data.SoundId != 0) __instance.Sound?.Post(data.SoundId);
+            data.Play(__instance.Sound);
         });
         return false;
     }

@@ -18,7 +18,8 @@ public static class Gadgets
     public sealed class Data
     {
         public uint Id { get; set; }
-        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой; breach: лом для дверей; noflash: выстрел без вспышки.</summary>
+        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой;
+        /// shield: складной щит; breach: лом для дверей; noflash: выстрел без вспышки.</summary>
         public string Kind { get; set; } = "";
         public float Radius { get; set; }
         /// <summary>Раз во сколько секунд предмет работает.</summary>
@@ -33,14 +34,20 @@ public static class Gadgets
         /// <summary>Сколько раз двери засчитывается один удар.</summary>
         public int Hits { get; set; } = 1;
         public string Color { get; set; } = "#FFFFFFFF";
+        /// <summary>Имена звуковых событий игры через запятую, звучат вместе.</summary>
         public string Sound { get; set; } = "";
         public string Take { get; set; } = "";
         public string Put { get; set; } = "";
 
         public bool OnFloor => Kind is "heal" or "ammo" or "sonar";
         public Color Light => ColorUtility.TryParseHtmlString(Color, out Color c) ? c : UnityEngine.Color.white;
-        /// <summary>Номер звука по имени события игры.</summary>
-        public uint SoundId => AccessTools.Property(typeof(AK.EVENTS), Sound)?.GetValue(null) is uint id ? id : 0;
+        internal void Play(CellSoundPlayer player)
+        {
+            _sounds ??= Array.ConvertAll(Sound.Split(','), name => AccessTools.Property(typeof(AK.EVENTS), name.Trim())?.GetValue(null) is uint id ? id : 0);
+            foreach (uint sound in _sounds) if (sound != 0) player?.Post(sound);
+        }
+
+        private uint[] _sounds;
     }
 
     private static readonly Dictionary<uint, Data> All = new();
@@ -53,6 +60,8 @@ public static class Gadgets
         foreach (Data item in JsonSerializer.Deserialize<List<Data>>(File.ReadAllText(file), options)) All[item.Id] = item;
         harmony.PatchAll(typeof(Station));
         harmony.PatchAll(typeof(MineTools));
+        harmony.PatchAll(typeof(Shield));
+        Shield.SpareFromProjectiles(harmony);
         harmony.PatchAll(typeof(Breach));
         harmony.PatchAll(typeof(NoFlash));
         Plugin.Logger.LogInfo($"Предметы со своим поведением: {All.Count}");
@@ -61,6 +70,9 @@ public static class Gadgets
     /// <summary>Наш ли это гаджет.</summary>
     public static Data Of(GearIDRange gear)
         => gear != null && All.TryGetValue(gear.GetCompID(eGearComponent.Category), out Data item) ? item : null;
+
+    /// <summary>То же по номеру предмета: у вещей, поставленных на пол как предмет, снаряжения нет.</summary>
+    public static Data ById(uint item) => All.TryGetValue(item, out Data data) ? data : null;
 
     /// <summary>Видно ли игрока из точки: стены мешают, враги и напарник нет.</summary>
     internal static bool Clear(Vector3 from, Vector3 to) => !Physics.Linecast(from, to, LayerManager.MASK_WORLD);
