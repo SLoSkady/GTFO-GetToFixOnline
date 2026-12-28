@@ -13,6 +13,7 @@ namespace DuoArsenal;
 /// <summary>
 /// Вход мода. Рядом с DLL лежит папка data с готовыми файлами пака: здесь они раздаются тем, кто умеет их читать:
 /// блоки игры (через MTFO), свойства оружия (EWC), мины и турели (ETC), положение деталей (GearPartCustomization).
+/// Гаджеты со своим поведением (медмаяк, ящик, сонар, дефибриллятор) работают на нашем коде: см. Gadgets.
 /// Файлы Arsenality и других модов не меняются: всё добавляется в памяти при запуске.
 /// </summary>
 [BepInPlugin(Id, "DuoArsenal", PackVersion.Value)]
@@ -50,6 +51,7 @@ public sealed class Plugin : BasePlugin
         WeaponData.Load(liveEdit);
         ToolData.Load();
         PartTransforms.Attach(harmony);
+        Gadgets.Attach(harmony);
         Log.LogMessage($"DuoArsenal {PackVersion.Value}, data {DataHash}");
     }
 

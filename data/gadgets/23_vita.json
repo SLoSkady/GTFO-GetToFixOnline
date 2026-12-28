@@ -1,0 +1,17 @@
+{
+  "id": 47123,
+  "name": "RAD Labs Vita",
+  "hud": "Медмаяк",
+  "description": "Ставится на пол и лечит всех, кто стоит в пяти метрах и на виду. Поднимает здоровье только до трех четвертей. Заряд ограничен, пополняется набором для инструментов.",
+  "slot": "tool",
+  "role": "Точка обороны: пока стоите рядом с маяком, оба понемногу лечитесь",
+  "price": "Занимает место турели, выше 75 % не лечит, полного заряда хватает на 75 % здоровья на двоих",
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 7.0175, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "category": { "parent": 12 },
+  "parts": {
+    "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 12, "Palette": 6, "DecalA": 27, "DecalB": 27,
+    "ToolMainPart": 9, "ToolTargetingPart": 3, "ToolPayloadPart": 2, "ToolScreenPart": 2
+  },
+  "etc": { "sentry": { "DeployTime": 1.5, "PlacementTime": 0.6, "PickupTime": 0.6 } },
+  "own": { "kind": "heal", "radius": 5.0, "tick": 1.0, "amount": 0.02, "cap": 0.75, "color": "#3CFF8CFF", "sound": "MEDPACK_APPLY", "take": "Поднять медмаяк", "put": "Установить медмаяк" }
+}

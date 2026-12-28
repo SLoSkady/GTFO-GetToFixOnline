@@ -1,0 +1,22 @@
+{
+  "id": 47120,
+  "name": "Krieger D1 Sector",
+  "hud": "Направленная мина",
+  "description": "Весь заряд уходит вперед, вдоль луча. Луч длинный: тридцать метров коридора под прицелом, но в сторону от луча взрыв почти не достает.",
+  "slot": "tool",
+  "role": "Перекрыть длинный коридор: одна мина выкашивает строй вдоль луча",
+  "price": "Мин меньше, чем у Krieger O4: три на старте и пять при полном запасе; рядом с лучом почти безопасно",
+  "blocks": { "Item": { "parent": 37, "set": { "ClassAmmoCostFactor": 30.0 } } },
+  "category": { "parent": 13 },
+  "parts": {
+    "BaseItem": 47120, "ItemFPSSettings": 14, "Pattern": 13, "Palette": 4, "DecalA": 18, "DecalB": 18,
+    "ToolMainPart": 12, "ToolGripPart": 5, "ToolDeliveryPart": 2, "ToolPayloadPart": 1, "ToolTargetingPart": 2, "ToolScreenPart": 6
+  },
+  "etc": { "mine": {
+    "Delay": 0.25, "Radius": 1.4, "DistanceMin": 12, "DistanceMax": 32, "DamageMin": 32, "DamageMax": 100, "Force": 1500,
+    "PlacementTime": 0.8, "PlacementCooldown": 2.0, "PickupTime": 0.5,
+    "BeamData": { "Color": "#FF7A1EFF", "Width": 1.0, "Length": 32 },
+    "LightData": { "Color": "#FF7A1EFF", "Intensity": 0.05, "Range": 1.2 }
+  } },
+  "compare": { "vanilla": [20] }
+}

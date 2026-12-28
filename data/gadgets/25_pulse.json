@@ -1,0 +1,16 @@
+{
+  "id": 47125,
+  "name": "D-tek Pulse",
+  "hud": "Дефибриллятор",
+  "description": "Наведите на упавшего напарника с четырех метров и коротко удерживайте кнопку «Использовать»: он сразу встанет. Один разряд стоит половину полного заряда.",
+  "slot": "tool",
+  "role": "Поднять напарника посреди волны, не стоя над ним шесть секунд",
+  "price": "Один разряд на старте, два при полном заряде; больше ничего не умеет",
+  "blocks": { "Item": { "parent": 37, "set": { "ClassAmmoCostFactor": 75.0 } } },
+  "category": { "parent": 13 },
+  "parts": {
+    "BaseItem": 47125, "ItemFPSSettings": 14, "Pattern": 12, "Palette": 9, "DecalA": 27, "DecalB": 27,
+    "ToolMainPart": 12, "ToolGripPart": 3, "ToolDeliveryPart": 3, "ToolTargetingPart": 3, "ToolScreenPart": 3
+  },
+  "own": { "kind": "revive", "radius": 4.0, "angle": 35, "hold": 0.4, "sound": "PLAYER_REVIVED_1ST_PERSON", "put": "Разряд: поднять" }
+}

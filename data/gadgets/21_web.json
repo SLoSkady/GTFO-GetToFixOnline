@@ -1,0 +1,24 @@
+{
+  "id": 47121,
+  "name": "Stalwart Web M1",
+  "hud": "Пенная мина",
+  "description": "Вместо взрыва облако пены: группа, которая задела луч, застывает на месте. Урона нет, добивать вам.",
+  "slot": "tool",
+  "role": "Склеить группу в проходе и расстрелять спокойно",
+  "price": "Не наносит урона, крупным врагам нужно две мины",
+  "blocks": { "Item": { "parent": 37, "set": { "ClassAmmoCostFactor": 22.0 } } },
+  "category": { "parent": 13 },
+  "parts": {
+    "BaseItem": 47121, "ItemFPSSettings": 14, "Pattern": 9, "Palette": 8, "DecalA": 27, "DecalB": 27,
+    "ToolMainPart": 12, "ToolGripPart": 2, "ToolDeliveryPart": 6, "ToolPayloadPart": 2, "ToolTargetingPart": 1, "ToolScreenPart": 6
+  },
+  "etc": { "mine": {
+    "Delay": 0.05, "Radius": 2.0, "DistanceMin": 2.5, "DistanceMax": 12, "DamageMin": 0, "DamageMax": 0, "Force": 0,
+    "PlacementTime": 0.5, "PlacementCooldown": 1.5, "PickupTime": 0.5,
+    "FoamData": { "BubbleDelay": 0.0, "BubbleCount": 30, "BubbleAngle": 26, "BubbleSpeedMin": 5, "BubbleSpeedMax": 13, "BubbleBatchCooldown": 0.06 },
+    "BeamData": { "Color": "#1E90FFFF", "Width": 1.0, "Length": 9 },
+    "LightData": { "Color": "#1E90FFFF", "Intensity": 0.05, "Range": 1.2 }
+  } },
+  "own": { "kind": "mine", "spawn": 126 },
+  "compare": { "vanilla": [20] }
+}

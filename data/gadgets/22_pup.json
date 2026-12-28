@@ -1,0 +1,25 @@
+{
+  "id": 47122,
+  "name": "Autotek 12 PUP",
+  "hud": "Компактная турель",
+  "description": "Ставится за треть секунды и сразу стреляет. По своим не бьет. Патронов мало: прикрыла, забрал, поставил в другом месте.",
+  "slot": "tool",
+  "role": "Быстрое прикрытие вдвоем: поставил на бегу, она держит близкий проход",
+  "price": "Видит всего на 14 метров, общий урон запаса на треть меньше, чем у Mechatronic SGB3",
+  "archetype": {
+    "parent": 57,
+    "set": {
+      "Damage": 2.1, "DamageFalloff": [7, 22], "StaggerDamageMulti": 1.0, "PrecisionDamageMulti": 0.8, "PiercingBullets": false,
+      "CostOfBullet": 2.75, "ShotDelay": 0.14,
+      "Sentry_StartFireDelay": 0.35, "Sentry_RotationSpeed": 9.0, "Sentry_DetectionMaxRange": 14.0, "Sentry_DetectionMaxAngle": 50.0
+    }
+  },
+  "category": { "parent": 12 },
+  "parts": {
+    "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 16, "Palette": 14, "DecalA": 27, "DecalB": 27,
+    "FrontPart": 26, "ReceiverPart": 7, "ToolMainPart": 9, "ToolTargetingPart": 2, "ToolScreenPart": 2
+  },
+  "etc": { "sentry": { "BackDamage": false, "FriendlyDamageMulti": 0.0, "DeployTime": 0.9, "ScanDelay": 0.3, "PlacementTime": 0.3, "PickupTime": 0.3,
+    "ScanColor": "#1EB4FFFF", "TargetColor": "#FF5A1EFF" } },
+  "compare": { "vanilla": [24, 6] }
+}

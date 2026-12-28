@@ -1,0 +1,17 @@
+{
+  "id": 47126,
+  "name": "D-tek Echo",
+  "hud": "Сонар",
+  "description": "Ставится на пол и каждые пять секунд отмечает всех врагов в двадцати метрах, даже за стеной. Метки видят оба. Спящих не будит.",
+  "slot": "tool",
+  "role": "Разведка и стрельба через проем: видно, откуда идет волна и где спят",
+  "price": "Не наносит урона, заряда хватает примерно на три минуты",
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 14.0351, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "category": { "parent": 12 },
+  "parts": {
+    "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 10, "Palette": 11, "DecalA": 13, "DecalB": 14,
+    "FrontPart": 47, "ToolMainPart": 9, "ToolTargetingPart": 3, "ToolScreenPart": 2
+  },
+  "etc": { "sentry": { "DeployTime": 1.5, "PlacementTime": 0.6, "PickupTime": 0.6 } },
+  "own": { "kind": "sonar", "radius": 20.0, "tick": 5.0, "amount": 0.01, "color": "#3CB4FFFF", "sound": "BIOTRACKER_TAG", "take": "Поднять сонар", "put": "Установить сонар" }
+}

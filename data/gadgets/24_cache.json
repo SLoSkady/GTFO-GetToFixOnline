@@ -1,0 +1,17 @@
+{
+  "id": 47124,
+  "name": "Mechatronic Cache",
+  "hud": "Патронный ящик",
+  "description": "Превращает заряд инструмента в патроны. Встаньте рядом: ящик сам досыпает основное и специальное оружие, пока не опустеет.",
+  "slot": "tool",
+  "role": "Обменять наборы для инструментов на патроны, когда патронов не хватает",
+  "price": "Занимает место турели, обмен невыгодный: набор для инструментов дает вдвое меньше патронов, чем патронный набор",
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 10.5264, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "category": { "parent": 12 },
+  "parts": {
+    "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 13, "Palette": 5, "DecalA": 18, "DecalB": 18,
+    "ReceiverPart": 10, "MagPart": 7, "ToolMainPart": 9, "ToolTargetingPart": 2, "ToolScreenPart": 2
+  },
+  "etc": { "sentry": { "DeployTime": 1.5, "PlacementTime": 0.6, "PickupTime": 0.6 } },
+  "own": { "kind": "ammo", "radius": 2.5, "tick": 1.0, "amount": 0.02, "color": "#FFB43CFF", "sound": "AMMOPACK_APPLY", "take": "Поднять патронный ящик", "put": "Установить патронный ящик" }
+}
