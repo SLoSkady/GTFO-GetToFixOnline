@@ -5,7 +5,7 @@
   "description": "Дротик лечит напарника на расстоянии. Врага тот же препарат травит несколько секунд. Прямого урона почти нет.",
   "slot": "special",
   "prototype": "Ружье с транквилизатором",
-  "mechanics": "EWC HealthMod: +8 % здоровья напарнику; DamageOverTime: 21,6 урона врагу за 6 с",
+  "mechanics": "EWC Projectile: дротик 110 м/с, по напарнику хватает попасть в 25 см от тела; HealthMod: +8 % здоровья напарнику; DamageOverTime: 21,6 урона врагу за 6 с",
   "role": "Медик для дуэта: дротик лечит напарника издалека, врага травит",
   "price": "Почти нет мгновенного урона, пять дротиков, спецслот без настоящей пушки",
   "archetype": {
@@ -18,7 +18,7 @@
   },
   "category": { "parent": 34 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 47, "AudioSetting": 40, "MuzzleFlash": 26, "ShellCasing": 1,
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 47, "AudioSetting": 40, "MuzzleFlash": 1, "ShellCasing": 1,
     "Pattern": 7, "Palette": 2, "DecalA": 26, "DecalB": 26,
     "FrontPart": 15, "ReceiverPart": 1, "StockPart": 9, "SightPart": 19, "MagPart": 13, "FlashlightPart": 2
   },
@@ -26,8 +26,10 @@
     { "Name": "HealthMod", "HealthChangeRel": 0.08, "ApplyToTarget": true, "Trigger": "HitPlayer" },
     { "Name": "DamageOverTime", "TotalDamage": 21.6, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.3, "FriendlyDamageMulti": 0, "Duration": 6, "TickRate": 2,
       "GlowColor": "#5AFF7AFF", "GlowIntensity": 1.0, "GlowRange": 2.0, "Trigger": "HitEnemy" },
-    { "Name": "ThickBullet", "HitSizeFriendly": 0.25 }
+    { "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 110, "Gravity": 0.3, "HitSize": 0.05, "HitSizeFriendly": 0.25, "ModelScale": 0.3,
+      "TrailColor": "#5AFF7AFF", "GlowColor": "#5AFF7AFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 5 }
   ],
+  "own": { "kind": "noflash" },
   "goals": [["Страйкер", "body", 20, 1], ["Скаут", "body", 20, 2]],
   "compare": { "vanilla": [62], "arsenality": [1014] }
 }

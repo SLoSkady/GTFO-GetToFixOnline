@@ -18,7 +18,7 @@
   },
   "category": { "parent": 6 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 46, "AudioSetting": 28, "MuzzleFlash": 28, "ShellCasing": 4,
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 46, "AudioSetting": 28, "MuzzleFlash": 4, "ShellCasing": 4,
     "Pattern": 15, "Palette": 12, "DecalA": 30, "DecalB": 30,
     "FrontPart": 47, "ReceiverPart": 12, "StockPart": 9, "SightPart": 42, "MagPart": 4, "FlashlightPart": 2
   },

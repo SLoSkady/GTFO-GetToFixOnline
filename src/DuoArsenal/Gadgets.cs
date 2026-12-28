@@ -18,7 +18,7 @@ public static class Gadgets
     public sealed class Data
     {
         public uint Id { get; set; }
-        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой; breach: лом для дверей.</summary>
+        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой; breach: лом для дверей; noflash: выстрел без вспышки.</summary>
         public string Kind { get; set; } = "";
         public float Radius { get; set; }
         /// <summary>Раз во сколько секунд предмет работает.</summary>
@@ -54,6 +54,7 @@ public static class Gadgets
         harmony.PatchAll(typeof(Station));
         harmony.PatchAll(typeof(MineTools));
         harmony.PatchAll(typeof(Breach));
+        harmony.PatchAll(typeof(NoFlash));
         Plugin.Logger.LogInfo($"Предметы со своим поведением: {All.Count}");
     }
 
