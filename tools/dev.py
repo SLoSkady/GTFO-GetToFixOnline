@@ -16,7 +16,7 @@ from run_game import PROFILES, game_running, read  # noqa: E402
 PROFILE = "DuoArsenal-Dev"
 LOG = PROFILES / PROFILE / "BepInEx" / "LogOutput.log"
 MENU = """
- 1  Запустить игру и сразу зайти в R1A1 (около двух минут)
+ 1  Запустить игру и сразу зайти в R1A1 (около трёх минут)
  2  Выдать себе предмет из пака
  3  Бесконечный запас патронов: включить или выключить
  4  Не получать урон: включить или выключить

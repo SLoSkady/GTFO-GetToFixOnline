@@ -178,16 +178,8 @@ public static class Script
     // Мина смотрит вдоль коридора: ставим на стенку невозможно, поэтому берём пол и луч вдоль линии создаём взглядом в стену конца
     private static IEnumerator Sector()
     {
-        // Ищем стену рядом с линией: мина крепится к ней и бьёт поперёк, расстояние считаем от мины
-        Vector3 wall = Vector3.zero, normal = Vector3.zero;
-        float best = 0;
-        for (int angle = 0; angle < 360; angle += 5)
-        {
-            Vector3 dir = Quaternion.Euler(0, angle, 0) * Vector3.forward;
-            if (!Physics.Raycast(World.Me.FPSCamera.Position, dir, out RaycastHit hit, 12, LayerManager.MASK_WORLD) || Mathf.Abs(hit.normal.y) > 0.1f) continue;
-            float free = Physics.SphereCast(hit.point + hit.normal * 0.5f, 0.3f, hit.normal, out RaycastHit far, 40, LayerManager.MASK_WORLD) ? far.distance : 40;
-            if (free > best) { best = free; wall = hit.point; normal = hit.normal; }
-        }
+        // Мина крепится к стене и бьёт поперёк, расстояние считаем от мины
+        World.LongWall(_from, _way, out Vector3 wall, out Vector3 normal, out float best);
         Bench.Log($"  стена найдена, перед ней свободно {best:0.0} м");
         World.Place(World.Floor(wall + normal * 1.2f), -normal);
         yield return 0.5f;

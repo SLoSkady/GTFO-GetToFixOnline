@@ -22,5 +22,23 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - Errors: look at `BepInEx\LogOutput.log` of the profile first.
 - No game dumps and no assets of other mods in the repository.
 
+## Build and test
+- `py -3 -I tools/build_pack.py [--dev]`: data + plugin + zip, installs into both profiles (`--dev`: only the test one). Then `tools/balance.py`
+  (all goals must say ok) and `tools/concepts.py` (rewrites `docs/ru/02-arsenal.md`), `tools/mod_list.py` (table in `04-friend.md`).
+- Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
+- Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
+  `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,
+  `gadgets`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `quit`. One script at a time: they share the player.
+- The user tests with `tools/dev.cmd`. New version: raise it in `pack/manifest.json`, write `pack/CHANGELOG.md`, build, GitHub release with the zip.
+
+## Traps already found
+- MTFO reads only one GameData folder (Arsenality's): never name our files `GameData_*.json`. Blocks are added in memory by the plugin.
+- r2modman flattens folders of a zip that it does not know: everything of ours stays under `plugins/` in the zip.
+- Harmony calls patch methods named `Prepare`, `Cleanup`, `TargetMethod` itself: never use these names.
+- Magazine part 3 multiplies clip and reload. Muzzle flash blocks 26-28 are empty and log an error, no flash block at all breaks the gun
+  in the partner's hands: use a real one plus `"own": {"kind": "noflash"}`.
+- EWC `ThickBullet` with `HitSizeFriendly` loses the shot when the partner stands inside the shooter: use `Projectile` instead.
+- Doors take damage by the kind of hit, not by the number of the weapon (`Breach.cs`).
+
 ## Code conventions
 - C# comments in Russian, one header comment per class; commits in English with the attribution line from the system reminder.
