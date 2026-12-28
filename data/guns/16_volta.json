@@ -1,0 +1,44 @@
+{
+  "id": 47130,
+  "name": "Santonian Volta T6",
+  "hud": "Электропушка",
+  "description": "Молния бьет в цель и перескакивает на четырех соседей. Ток сбивает с шага даже крупных врагов.",
+  "slot": "special",
+  "prototype": "Катушка Теслы",
+  "mechanics": "EWC Shrapnel с поиском целей: разряд перескакивает на четырех врагов в 6 м; оглушение ×3; молнии рисует свой код",
+  "role": "Контроль толпы: каждый выстрел бьет и сбивает с шага пятерых",
+  "price": "По одиночной цели урон слабый, восемь зарядов, дальше 12 м быстро слабеет",
+  "blocks": {
+    "WeaponAudio": {
+      "parent": 34,
+      "set": {
+        "eventOnSemiFire2D": ["GaussPistolNoiseB", "GaussPistolMechB", "weld_spark", "FlamerFireBurst"],
+        "eventOnSemiFire3D": ["GaussPistolNoiseB3D", "GaussPistolMechB3D", "weld_spark"], "eventOnChargeup2D": ["GaussPistolChargeUp"],
+        "eventOnChargeup3D": ["GaussPistolChargeUp"], "eventOnChargeupEnd2D": "GaussPistolChargeUpEnd", "eventOnChargeupEnd3D": "GaussPistolChargeUpEnd"
+      }
+    }
+  },
+  "archetype": {
+    "parent": 21,
+    "set": {
+      "Damage": 11.0, "PrecisionDamageMulti": 0.7, "DamageFalloff": [12, 30], "StaggerDamageMulti": 3.0, "DefaultClipSize": 8, "DefaultReloadTime": 2.8,
+      "CostOfBullet": 10.5, "ShotDelay": 0.45, "SpecialChargetupTime": 0.2, "HipFireSpread": 1.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.3, "RecoilDataID": 12
+    }
+  },
+  "category": { "parent": 3 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 2, "AudioSetting": 47130, "MuzzleFlash": 36, "Pattern": 12, "Palette": 9, "DecalA": 26,
+    "DecalB": 26, "SightPart": 10, "FlashlightPart": 5
+  },
+  "model": "tesla",
+  "ewc": [
+    {
+      "Name": "Shrapnel", "Count": 4, "MaxRange": 6, "Damage": 6, "DamageFalloff": { "x": 100, "y": 100 }, "StaggerDamageMulti": 3, "DamageFriendly": false,
+      "DamageOwner": false, "DamageObjects": false, "SearchEnabled": true, "SearchCap": 4, "SearchCapPerTarget": 1, "SearchOverflow": false, "SearchRange": 6,
+      "SearchAngle": 180, "SearchTargetMode": "Body", "ApplyPositionMode": "Absolute"
+    }
+  ],
+  "own": { "kind": "arc", "color": "#7FC8FFFF" },
+  "goals": [["Страйкер", "body", 10, 2], ["Чарджер", "body", 10, 2], ["Б. страйкер", "body", 10, 8]],
+  "compare": { "vanilla": [43, 14], "arsenality": [1021, 1026] }
+}

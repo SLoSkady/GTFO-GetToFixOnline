@@ -1,0 +1,26 @@
+{
+  "source": {
+    "uid": "6b2015ec3bbd4e959487135493769190",
+    "title": "VECTOR-P22",
+    "author": "Frostoise",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/6b2015ec3bbd4e959487135493769190",
+    "sha256": "ffaf864ce520297e20efe51f0c95d7954c8e49524abb35c4252dc6a98c1c2c44"
+  },
+  "axes": {"forward": [0, 0, 1], "up": [0, 1, 0]},
+  "scale": 0.17,
+  "offset": [0, -0.045, 0.03],
+  "front": 24,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "drop": ["*Scope*", {"box": [[-0.05, -0.05, 0.2], [0.05, 0.05, 2]]}, {"box": [[-0.03, 0.02, 0.04], [0.03, 0.06, 0.15]]}],
+  "mag": {"of": "*Clip*", "box": [[-0.02, -0.25, -0.1], [0.02, 0.0, 0.13]]},
+  "bones": {"a_ChargingHandle": {"of": "*Body*", "box": [[-0.04, -0.02, 0.1], [0, 0.0, 0.2]]}},
+  "points": {
+    "Front_M": [0, 0.001, 0.455],
+    "Front_SE": [0.014, 0.0, 0.07],
+    "Front_Flash": [0.024, -0.015, 0.16],
+    "Sight": [0, 0.028, 0.03],
+    "LeftHand": [-0.063, -0.105, 0.07],
+    "RightHand": [0.047, -0.064, -0.215]
+  }
+}

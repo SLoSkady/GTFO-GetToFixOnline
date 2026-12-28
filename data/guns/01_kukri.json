@@ -2,27 +2,35 @@
   "id": 47101,
   "name": "Accrat Kukri",
   "hud": "Буллпап ПДВ",
-  "description": "Легкая бронебойная пуля проходит через двух врагов подряд. Вблизи режет волну, дальше двадцати метров почти бесполезна.",
+  "description": "Умные пули сами доворачивают на врага рядом с прицелом. Целиться почти не нужно, но в голову они не летят.",
   "slot": "standard",
   "prototype": "FN P90",
-  "mechanics": "Пуля пробивает две цели (поле блока)",
-  "role": "Против страйкеров в волнах: магазин 50, пуля пробивает две цели",
-  "price": "Урон быстро падает после 6 м, долгая перезарядка",
+  "mechanics": "EWC Projectile с самонаведением: пуля летит 60 м/с и ищет врага в 8° от прицела до 25 м, целится в тело",
+  "role": "Стрельба на бегу, в темноте и по толпе: пули находят врага сами",
+  "price": "Пули медленные и бьют только в тело, дальше 25 м наведения нет",
   "archetype": {
     "parent": 77,
     "set": {
-      "Damage": 2.6, "PrecisionDamageMulti": 0.89, "DamageFalloff": [6, 26],
-      "DefaultClipSize": 50, "DefaultReloadTime": 2.6, "CostOfBullet": 1.6, "ShotDelay": 0.066,
-      "PiercingBullets": true, "PiercingDamageCountLimit": 2,
-      "HipFireSpread": 1.8, "EquipTransitionTime": 0.4, "AimTransitionTime": 0.25, "RecoilDataID": 48
+      "Damage": 2.3, "PrecisionDamageMulti": 0.8, "DamageFalloff": [18, 45], "DefaultClipSize": 50, "DefaultReloadTime": 2.6, "CostOfBullet": 1.6, "ShotDelay": 0.066,
+      "PiercingBullets": false, "PiercingDamageCountLimit": 1, "HipFireSpread": 1.2, "EquipTransitionTime": 0.4, "AimTransitionTime": 0.25, "RecoilDataID": 48
     }
   },
   "category": { "parent": 17 },
   "parts": {
-    "FireMode": 2, "BaseItem": 108, "ItemFPSSettings": 22, "AudioSetting": 38, "MuzzleFlash": 2, "ShellCasing": 1,
-    "Pattern": 12, "Palette": 9, "DecalA": 22, "DecalB": 22,
-    "FrontPart": 46, "ReceiverPart": 20, "StockPart": 17, "SightPart": 23, "MagPart": 17, "FlashlightPart": 5
+    "FireMode": 2, "BaseItem": 108, "ItemFPSSettings": 22, "AudioSetting": 38, "MuzzleFlash": 2, "Pattern": 12, "Palette": 9, "DecalA": 22, "DecalB": 22,
+    "SightPart": 23, "FlashlightPart": 5
   },
-  "goals": [["Страйкер", "body", 5, 8], ["Страйкер", "head", 5, 3], ["Шутер", "body", 5, 12], ["Шутер", "head", 5, 3], ["Скаут", "head", 5, 7]],
+  "model": "kukri",
+  "ewc": [
+    {
+      "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 60, "HitSize": 0.06, "ModelScale": 0.12, "TrailColor": "#59F0B4FF", "TrailWidth": 0.02,
+      "TrailTime": 0.12, "GlowColor": "#59F0B4FF", "GlowIntensity": 0.12, "GlowRange": 0.8, "DamageFriendly": true, "Lifetime": 1.5,
+      "HomingSettings": {
+        "HomingStrength": 25, "HomingMinDist": 25, "HomingMaxDist": 40, "TargetMode": "Body", "TargetPriority": "Angle", "SearchAngle": 8, "SearchRange": 25,
+        "SearchInitialMode": "AimDir"
+      }
+    }
+  ],
+  "goals": [["Страйкер", "body", 15, 9], ["Шутер", "body", 15, 14], ["Скаут", "body", 15, 19]],
   "compare": { "vanilla": [60, 4], "arsenality": [1055, 1010] }
 }

@@ -13,8 +13,10 @@ using UnityEngine;
 
 /// <summary>
 /// Проверка особых механик наших пушек настоящими выстрелами. Сначала нужен range.cs.
-/// Аргументы: ping (метка), regen (патроны восстанавливаются), burn (поджог), boom (взрыв), spin (раскрутка и скорость ходьбы),
-/// heal (лечение напарника, на боте), armor (броня танка), poison (яд).
+/// Аргументы: homing (пули Kukri доворачивают), refund (Wirbel возвращает патроны за убийство), back (Stille в спину), wall (Гаусс сквозь стену),
+/// ping (RK-12: метка и усиленный урон), regen (патроны R93 восстанавливаются), jump (толчок четырёхстволки), burn (огнемёт), spread (огонь
+/// перекидывается), spin (раскрутка пулемёта и скорость ходьбы), boom (граната с отскоками), arc (молнии), heal (лечение напарника, на боте),
+/// poison (яд), armor (броня танка).
 /// </summary>
 public static class Script
 {
@@ -32,6 +34,13 @@ public static class Script
             Bench.Log("## " + test);
             switch (test)
             {
+                case "homing": yield return Homing(); break;
+                case "refund": yield return Refund(); break;
+                case "back": yield return Back(); break;
+                case "wall": yield return Wall(); break;
+                case "jump": yield return Jump(); break;
+                case "spread": yield return Spread(); break;
+                case "arc": yield return Arc(); break;
                 case "ping": yield return Ping(); break;
                 case "regen": yield return Regen(); break;
                 case "burn": yield return Burn(47109, 4, 3, 5f); break;
@@ -61,6 +70,184 @@ public static class Script
         Bench.Log($"  до выстрела метка {before}, после: {hit.IsTagged} (таймер {hit.EnemyTaggedTimer:0.0}), у соседа {near.IsTagged}");
         Util.Shot("effect_ping");
         yield return 0.3f;
+        foreach (var each in new[] { near, hit }) // первый раз и по помеченному
+        {
+            Tough(each, 500);
+            yield return Shoot(each, "Hips", 1);
+            yield return 0.2f;
+            float first = 500 - each.Damage.Health;
+            yield return Shoot(each, "Hips", 1);
+            yield return 0.2f;
+            Bench.Log($"  {(each == hit ? "помеченный" : "новый")}: первый выстрел {first:0.00}, второй {500 - first - each.Damage.Health:0.00}");
+        }
+    }
+
+    // Целимся мимо на столько-то градусов: пуля должна довернуть
+    private static IEnumerator Homing()
+    {
+        yield return World.Equip(47101);
+        var gun = World.Item.Cast<BulletWeapon>();
+        foreach (float distance in new[] { 10f, 20f })
+        {
+            var enemy = Target(24, distance, 0);
+            yield return 0.7f;
+            Tough(enemy, 900);
+            Vector3 to = (World.Limb(enemy, "Chest").GetComponent<Collider>().bounds.center - World.Me.FPSCamera.Position).normalized;
+            var line = new List<string>();
+            foreach (float angle in new[] { 0f, 3f, 6f, 9f, 14f })
+            {
+                float health = enemy.Damage.Health;
+                gun.SetCurrentClip(gun.GetMaxClip());
+                for (int k = 0; k < 5; k++) { World.Me.FPSCamera.SetLookDirection(Quaternion.AngleAxis(angle, Vector3.up) * to); yield return null; }
+                Keys.Hold(InputAction.Fire);
+                float until = Time.time + 0.3f;
+                while (Time.time < until) { World.Me.FPSCamera.SetLookDirection(Quaternion.AngleAxis(angle, Vector3.up) * to); yield return null; }
+                Keys.Release(InputAction.Fire);
+                yield return 0.15f;
+                if (angle == 6 && distance == 20) Util.Shot("effect_homing");
+                yield return distance / 50 + 0.2f;
+                line.Add($"мимо на {angle}°: выстрелов {gun.GetMaxClip() - gun.GetCurrentClip()}, урон {health - enemy.Damage.Health:0.0}");
+            }
+            Bench.Log($"  {distance} м: " + string.Join("; ", line));
+            World.Remove(enemy);
+        }
+    }
+
+    private static IEnumerator Refund()
+    {
+        yield return World.Equip(47102);
+        var gun = World.Item.Cast<BulletWeapon>();
+        var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage;
+        for (int i = 0; i < 3; i++)
+        {
+            var enemy = Target(24, 5, 0);
+            yield return 0.7f;
+            gun.SetCurrentClip(i == 2 ? gun.GetMaxClip() : 25);
+            int clip = gun.GetCurrentClip(), pack = ammo.GetBulletsInPack(AmmoType.Standard);
+            Keys.Hold(InputAction.Fire);
+            for (float until = Time.time + 3; enemy.Alive && Time.time < until;) { Aim(World.Limb(enemy, "Hips")); yield return null; }
+            Keys.Release(InputAction.Fire);
+            int left = gun.GetCurrentClip();
+            yield return 0.3f;
+            Bench.Log($"  страйкер {(enemy.Alive ? "жив" : "убит")}: магазин {clip} -> {gun.GetCurrentClip()} (в момент смерти {left}), запас {pack} -> {ammo.GetBulletsInPack(AmmoType.Standard)}");
+        }
+    }
+
+    private static IEnumerator Back()
+    {
+        yield return World.Equip(47103);
+        foreach (string part in new[] { "Hips", "Head" })
+            foreach (bool back in new[] { false, true })
+            {
+                var enemy = World.Spawn(24, World.Floor(_from + _way * 8), back ? _way : -_way);
+                yield return 0.7f;
+                Tough(enemy, 500);
+                yield return Shoot(enemy, part, 1);
+                yield return 0.2f;
+                Bench.Log($"  {part,-4} {(back ? "в спину" : "спереди")}: {500 - enemy.Damage.Health:0.00}");
+                World.Remove(enemy);
+            }
+    }
+
+    // Враг за стеной, до которого есть обход: Гаусс должен его достать, остальные нет
+    private static IEnumerator Wall()
+    {
+        Vector3 spot = default, feet = default;
+        float thick = 0;
+        var random = new System.Random(5);
+        var nodes = AIGraph.AIG_CourseNode.s_allNodes;
+        for (int i = 0; i < 6000 && thick == 0; i++)
+        {
+            var places = nodes[random.Next(nodes.Count)].m_nodeCluster.m_reachableNodes;
+            if (places.Count == 0) continue;
+            Vector3 a = World.Floor(places[random.Next(places.Count)].Position), b = World.Floor(places[random.Next(places.Count)].Position);
+            Vector3 eye = a + Vector3.up * 1.6f, chest = b + Vector3.up * 1.1f;
+            float far = Vector3.Distance(eye, chest);
+            if (far is < 5 or > 14 || Mathf.Abs(a.y - b.y) > 0.5f) continue;
+            if (!Physics.Linecast(eye, chest, out RaycastHit near, LayerManager.MASK_WORLD) || !Physics.Linecast(chest, eye, out RaycastHit back, LayerManager.MASK_WORLD)) continue;
+            float wall = Vector3.Distance(near.point, back.point);
+            if (wall is > 0.2f and < 1.2f) (feet, spot, thick) = (a, b, wall);
+            if (i % 200 == 0) yield return null;
+        }
+        if (thick == 0) { Bench.Log("  места за стеной не нашлось"); yield break; }
+        Bench.Log($"  стена {thick:0.00} м, враг в {Vector3.Distance(feet, spot):0.0} м");
+        foreach (uint id in new uint[] { 47104, 47105 })
+        {
+            World.Place(feet, spot - feet);
+            yield return World.Equip(id);
+            World.Place(feet, spot - feet);
+            var enemy = World.Spawn(24, spot, feet - spot);
+            yield return 0.7f;
+            Tough(enemy, 500);
+            float pressed = Time.time;
+            yield return Shoot(enemy, "Chest", 1);
+            yield return 0.2f;
+            Bench.Log($"  {World.Item.PublicName}: урон {500 - enemy.Damage.Health:0.00} из {World.Item.ArchetypeData.Damage}");
+            Util.Shot("effect_wall_" + id);
+            yield return 0.2f;
+            World.Remove(enemy);
+        }
+    }
+
+    // Выстрел под ноги подбрасывает, выстрел вперёд толкает назад
+    private static IEnumerator Jump()
+    {
+        yield return World.Equip(47108);
+        var gun = World.Item.Cast<BulletWeapon>();
+        foreach (var (name, way) in new[] { ("вперёд", _way), ("чуть вниз, как по сидящему", (Vector3.down * 0.5f + _way).normalized), ("под ноги", (Vector3.down * 3 + _way).normalized), ("прямо вниз", Vector3.down) })
+        {
+            World.Place(_from + _way * 8, _way);
+            gun.SetCurrentClip(gun.GetMaxClip());
+            yield return 0.6f;
+            World.Me.FPSCamera.SetLookDirection(way);
+            yield return 0.2f;
+            Vector3 start = World.Me.Position;
+            float top = start.y, far = 0;
+            World.Blocked();
+            Keys.Tap(InputAction.Fire, 2);
+            for (float until = Time.time + 1.5f; Time.time < until;)
+            {
+                Vector3 now = World.Me.Position;
+                top = Mathf.Max(top, now.y);
+                far = Mathf.Max(far, Vector3.ProjectOnPlane(now - start, Vector3.up).magnitude);
+                yield return null;
+            }
+            Bench.Log($"  {name}: подбросило на {top - start.y:0.00} м, сдвинуло на {far:0.00} м, магазин {gun.GetCurrentClip()}, урон от падения {World.Blocked():0.0}");
+        }
+    }
+
+    // Огонь перекидывается с умершего на соседей
+    private static IEnumerator Spread()
+    {
+        yield return World.Equip(47109);
+        var all = new List<EnemyAgent>();
+        foreach (float side in new[] { 0f, 1.3f, -2.2f, 3.6f }) all.Add(Target(24, 4.5f, side));
+        yield return 0.7f;
+        foreach (var each in all) Tough(each, 60);
+        yield return Shoot(all[0], "Chest", 1);
+        yield return 0.1f;
+        all[0].Damage.Health = 1;
+        yield return 0.6f;
+        Util.Shot("effect_spread");
+        yield return 4f;
+        Bench.Log("  соседи: " + string.Join(", ", all.Skip(1).Select(e => $"{Vector3.Distance(all[0].Position, e.Position):0.0} м -> {60 - e.Damage.Health:0.0}")) + $"; первый {(all[0].Alive ? "жив" : "умер")}");
+    }
+
+    private static IEnumerator Arc()
+    {
+        yield return World.Equip(47130);
+        var all = new List<EnemyAgent>();
+        foreach (float side in new[] { 0f, 2f, -3f, 4.5f, -5.5f, 8f }) all.Add(Target(24, 9, side));
+        yield return 0.7f;
+        foreach (var each in all) Tough(each, 500);
+        yield return Shoot(all[0], "Hips", 1);
+        Util.Shot("effect_arc");
+        yield return 0.5f;
+        Bench.Log("  " + string.Join(", ", all.Select(e => $"{Vector3.Distance(all[0].Position, e.Position):0.0} м -> {500 - e.Damage.Health:0.0}")));
+        for (int i = 1; i < all.Count; i++) World.Remove(all[i]);
+        yield return Shoot(all[0], "Hips", 1);
+        yield return 0.3f;
+        Bench.Log($"  одиночке второй выстрел: всего {500 - all[0].Damage.Health:0.0}");
     }
 
     private static IEnumerator Regen()
@@ -119,7 +306,7 @@ public static class Script
         yield return 0.8f;
         foreach (var e in all.Values) Tough(e, 500);
         yield return Shoot(all[0], "Chest", 1);
-        yield return 1.5f;
+        yield return 3f;
         Vector3 at = all[0].Position;
         Bench.Log("  взрыв у первого: " + string.Join(", ", all.Values.Select(e => $"{Vector3.Distance(at, e.Position):0.0} м -> {500 - e.Damage.Health:0.0}")));
         // Опасность для себя: режим бога считает урон, который не пропустил
@@ -134,28 +321,29 @@ public static class Script
         Keys.Tap(InputAction.Fire, 2);
         yield return 0.25f;
         Util.Shot("effect_boom");
-        yield return 1f;
+        yield return 3f;
         Bench.Log($"  выстрел под ноги: здоровье {health:0.0} -> {World.Me.Damage.Health:0.0}, урон, который остановил режим бога: {World.Blocked():0.00} (здоровье игрока 25)");
     }
 
     private static IEnumerator Spin()
     {
         yield return World.Equip(47110);
-        var gun = World.Item.Cast<BulletWeapon>();
-        gun.SetCurrentClip(gun.GetMaxClip());
+        var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage;
+        int Left() => ammo.GetBulletsInPack(AmmoType.Special);
         yield return Walk("  идём без стрельбы", 1.2f);
         World.Place(_from, _way);
         yield return 0.4f;
         World.Me.FPSCamera.SetLookDirection((_way + Vector3.up * 0.3f).normalized);
         Keys.Hold(InputAction.Fire);
         var times = new List<float>();
-        int left = gun.GetCurrentClip();
+        int left = Left();
         float stop = Time.time + 4.5f;
         while (Time.time < stop)
         {
-            if (gun.GetCurrentClip() < left) { times.Add(Time.time); left = gun.GetCurrentClip(); }
+            if (Left() < left) { times.Add(Time.time); left = Left(); }
             yield return null;
         }
+        Bench.Log($"  за 4,5 с выстрелов {times.Count}, в запасе осталось {left}");
         for (int i = 0; i + 1 < times.Count; i += Math.Max(1, times.Count / 10))
             Bench.Log($"  {times[i] - times[0]:0.00} с: пауза {times[i + 1] - times[i]:0.000}");
         World.Place(_from, _way);
@@ -209,7 +397,7 @@ public static class Script
 
     private static IEnumerator Armor()
     {
-        foreach (uint id in new uint[] { 47104, 47107, 30 })
+        foreach (uint id in new uint[] { 47104, 47113, 30 })
         {
             World.Place(_from, _way);
             yield return World.Equip(id);
@@ -247,10 +435,12 @@ public static class Script
         {
             gun.SetCurrentClip(gun.GetMaxClip());
             for (int k = 0; k < 4; k++) { Aim(limb); yield return null; }
-            int clip = gun.GetCurrentClip();
+            var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage;
+            int Rounds() => gun.GetCurrentClip() + ammo.GetBulletsInPack(gun.AmmoType);
+            int loaded = Rounds();
             Keys.Hold(InputAction.Fire);
             float until = Time.time + 2;
-            while (gun.GetCurrentClip() == clip && Time.time < until) { Aim(limb); yield return null; }
+            while (Rounds() == loaded && Time.time < until) { Aim(limb); yield return null; }
             Keys.Release(InputAction.Fire);
             for (until = Time.time + Mathf.Max(0.15f, i + 1 < shots ? gun.ArchetypeData.ShotDelay : 0); Time.time < until;) { Aim(limb); yield return null; }
         }

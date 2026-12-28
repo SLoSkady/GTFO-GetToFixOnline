@@ -1,0 +1,24 @@
+{
+  "source": {
+    "uid": "e2c072b89454484bace2b7675f7577a2",
+    "title": "Improvised Lightgun",
+    "author": "Christian Rudorff",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/e2c072b89454484bace2b7675f7577a2",
+    "sha256": "133278a9da4632378a654e4408d614f7e5ec5de3583c914b1734847abad0262e"
+  },
+  "axes": {"forward": [0, 0, -1], "up": [0, 1, 0]},
+  "scale": 0.95,
+  "offset": [0, -0.02, -0.11],
+  "front": 24,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "mag": ["can_*", "gas_suspension*", "valve*", "tape*", "joint*", "red_button*"],
+  "materials": {"0": {"glowColor": [0.35, 0.75, 1.0], "glow": 2}, "1": {"glow": 0.5}},
+  "points": {
+    "Front_M": [0, 0.04, 0.33],
+    "Front_Flash": [0.05, 0.03, 0.0],
+    "Sight": [0, 0.142, 0.03],
+    "LeftHand": [-0.063, -0.113, -0.02],
+    "RightHand": [0.047, -0.064, -0.224]
+  }
+}

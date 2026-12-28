@@ -4,7 +4,7 @@ using HarmonyLib;
 namespace DuoArsenal;
 
 /// <summary>
-/// Медвинтовка и арбалет стреляют без порохового огня. В игре есть и пустой блок вспышки, но на него GTFO-API каждый раз
+/// Медвинтовка, арбалет, огнемёт и электропушка стреляют без порохового огня. В игре есть и пустой блок вспышки, но на него GTFO-API каждый раз
 /// пишет в лог ошибку, поэтому берём обычную вспышку и убираем её, как только оружие собрано: и у себя, и в руках напарника.
 /// </summary>
 internal static class NoFlash
@@ -17,7 +17,7 @@ internal static class NoFlash
 
     private static void Remove(BulletWeapon gun) => Gadgets.Guard("Вспышка выстрела", () =>
     {
-        if (gun.m_muzzleFlash == null || Gadgets.Of(gun.GearIDRange) is not { Kind: "noflash" }) return;
+        if (gun.m_muzzleFlash == null || Gadgets.Of(gun.GearIDRange) is not { Kind: "noflash" or "bolt" or "arc" or "flame" }) return;
         UnityEngine.Object.Destroy(gun.m_muzzleFlash.gameObject);
         gun.m_muzzleFlash = null;
     });

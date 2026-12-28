@@ -1,32 +1,52 @@
 {
   "id": 47109,
-  "name": "Drekker Drachen 23",
-  "hud": "Драконье дыхание",
-  "description": "Помповый дробовик с зажигательной дробью. Широкий сноп поджигает всех перед тобой, огонь дожигает раненых еще три секунды.",
+  "name": "Drekker Drachen F9",
+  "hud": "Огнемет",
+  "description": "Струя огня проходит через толпу и поджигает каждого. Горящий враг умирает и бросает пламя на соседей.",
   "slot": "special",
-  "prototype": "КС-23",
-  "mechanics": "EWC DamageOverTime: каждая дробина жжет 3 с",
-  "role": "Поджигает толпу: огонь добивает раненых без новых выстрелов",
-  "price": "Четыре патрона в магазине, медленная помпа, огромный разлет дроби, задевает напарника",
-  "archetype": {
-    "parent": 33,
-    "set": {
-      "Damage": 1.3, "PrecisionDamageMulti": 0.7, "DamageFalloff": [5, 16], "StaggerDamageMulti": 1.5,
-      "DefaultClipSize": 4, "DefaultReloadTime": 2.6, "CostOfBullet": 11.0, "ShotDelay": 1.05,
-      "ShotgunBulletCount": 16, "ShotgunConeSize": 4, "ShotgunBulletSpread": 4,
-      "HipFireSpread": 1.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.35, "RecoilDataID": 50
+  "prototype": "Ранцевый огнемет",
+  "mechanics": "Пять огненных снарядов за выстрел (EWC Projectile), пробивают три цели; DamageOverTime: горение 3 с; Explosive при убийстве обжигает соседей; пламя рисует свой код из эффекта, который разработчики вырезали из игры",
+  "role": "Сжечь плотную толпу: огонь перекидывается с убитых на живых",
+  "price": "Дальше 11 м не достает, горящий враг еще успевает ударить, задевает напарника",
+  "blocks": {
+    "WeaponAudio": {
+      "parent": 4,
+      "set": {
+        "eventOnAutoFireStart2D": ["FlamerFireLoop"], "eventOnAutoFireEnd2D": ["FlamerFireLoopCancel"], "eventOnAutoFireStart3D": ["FlamerFireLoop"],
+        "eventOnAutoFireEnd3D": ["FlamerFireLoopCancel"], "eventOnSyncedAutoFirePerShot3D": ["FlamerFireBurst"], "eventClick": "FlamerDryFire"
+      }
     }
   },
-  "category": { "parent": 37 },
-  "parts": {
-    "FireMode": 0, "BaseItem": 110, "ItemFPSSettings": 6, "AudioSetting": 46, "MuzzleFlash": 4, "ShellCasing": 4,
-    "Pattern": 19, "Palette": 4, "DecalA": 24, "DecalB": 24,
-    "FrontPart": 33, "ReceiverPart": 12, "StockPart": 13, "SightPart": 40, "FlashlightPart": 5
+  "archetype": {
+    "parent": 35,
+    "set": {
+      "Damage": 0.9, "PrecisionDamageMulti": 0.5, "DamageFalloff": [8, 14], "StaggerDamageMulti": 1.5, "DefaultClipSize": 25, "DefaultReloadTime": 3.0, "CostOfBullet": 3.6,
+      "ShotDelay": 0.2, "ShotgunBulletCount": 5, "ShotgunConeSize": 3, "ShotgunBulletSpread": 3, "HipFireSpread": 0.5, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.35,
+      "RecoilDataID": 1, "PiercingBullets": true, "PiercingDamageCountLimit": 3
+    }
   },
+  "category": { "parent": 6 },
+  "parts": {
+    "FireMode": 2, "BaseItem": 110, "ItemFPSSettings": 3, "AudioSetting": 47109, "MuzzleFlash": 4, "Pattern": 19, "Palette": 4, "DecalA": 24, "DecalB": 24,
+    "SightPart": 40, "FlashlightPart": 5
+  },
+  "model": "drachen",
   "ewc": [
-    { "Name": "DamageOverTime", "TotalDamage": 1.5, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.15, "FriendlyDamageMulti": 0.5, "Duration": 3, "TickRate": 3,
-      "GlowColor": "#FF5A1EFF", "GlowIntensity": 1.5, "GlowRange": 2.5, "Trigger": "Hit" }
+    {
+      "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 17, "MaxSpeed": 21, "Gravity": -0.5, "HitSize": 0.2, "HitSizeFriendly": 0.1,
+      "ModelScale": 0.9, "TrailWidth": 0, "TrailTime": 0.1, "GlowColor": "#FF8A2CFF", "GlowIntensity": 0, "GlowRange": 2.5,
+      "DamageFriendly": true, "MaxRange": 11, "Lifetime": 1.2, "EnableTerrainHitFX": false
+    },
+    {
+      "Name": "DamageOverTime", "TotalDamage": 1.5, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.2, "FriendlyDamageMulti": 0.3, "Duration": 3, "TickRate": 3,
+      "GlowColor": "#FF8A2CFF", "GlowIntensity": 0.03, "GlowRange": 2.2, "Trigger": "Hit"
+    },
+    {
+      "Name": "Explosive", "MaxDamage": 4, "MinDamage": 2, "InnerRadius": 1.5, "Radius": 3.0, "StaggerDamageMulti": 0.5, "DamageFriendly": false, "DamageOwner": false,
+      "SoundID": "FlamerFireBurst", "GlowColor": "#FF8A2CFF", "GlowIntensity": 0.5, "GlowDuration": 0.3, "GlowFadeDuration": 0.25, "Trigger": "Kill"
+    }
   ],
-  "goals": [["Страйкер", "body", 4, 1], ["Чарджер", "body", 3, 1], ["Б. страйкер", "body", 3, 4]],
-  "compare": { "vanilla": [13, 44], "arsenality": [1048, 1018] }
+  "own": { "kind": "flame", "speed": 19, "radius": 11, "hold": 3, "color": "#FF8A40FF", "sound": "FLAMERBURNFLESH" },
+  "goals": [["Страйкер", "body", 4, 2], ["Чарджер", "body", 4, 3], ["Б. страйкер", "body", 4, 11]],
+  "compare": { "vanilla": [31, 13], "arsenality": [1048, 1018] }
 }

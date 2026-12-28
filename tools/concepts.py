@@ -5,6 +5,7 @@ Usage:
 
 All numbers come from the same files the pack is built from, so the document cannot disagree with the game.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -38,6 +39,9 @@ def goals(item: dict) -> str:
 
 def model(item: dict) -> str:
     found = []
+    if "model" in item:
+        source = json.loads((ROOT / "data" / "models" / f"{item['model']}.json").read_text(encoding="utf-8"))["source"]
+        found.append(f"своя модель «{source['title']}», автор {source['author']}")
     for part, word in PARTS.items():
         value = item["parts"].get(part)
         if value:
@@ -53,7 +57,8 @@ def main() -> None:
            f"{len(guns)} пушек, {len(melee)} оружия ближнего боя, {len(gadgets)} гаджетов. Файл строит `tools/concepts.py` из файлов пака, руками не править.",
            "Подробное сравнение с ванилью и Arsenality: [balance.md](balance.md).", "",
            "- **Голова**: во сколько раз больше урон по голове страйкера и шутера (у них множитель 3 и 5, пушка умножает его на свой).",
-           "- **Брейкпоинты**: сколько попаданий нужно на врага на этой дистанции. Каждый проверен с запасом не меньше 3 %.", ""]
+           "- **Брейкпоинты**: сколько попаданий нужно на врага на этой дистанции. Каждый проверен с запасом не меньше 3 %.",
+           "- **Урон** через плюс: сразу и потом, от огня или яда.", ""]
     for slot, title in (("standard", "Основной слот"), ("special", "Спецслот")):
         items = [item for item in guns if item["slot"] == slot]
         out += [f"## {title}", "",
@@ -67,8 +72,12 @@ def main() -> None:
             x, y = (falloff["x"], falloff["y"]) if isinstance(falloff, dict) else falloff
             pellets = f" × {gun.pellets}" if gun.pellets > 1 else ""
             damage = number(data["Damage"]) + pellets
-            if (boom := gun.prop("Explosive")) and "MaxDamage" in boom:
+            if (boom := gun.prop("Explosive")) and "MaxDamage" in boom and boom.get("Trigger") != "Kill":
                 damage = f"{number(data['Damage'])} + взрыв {number(boom['MaxDamage'])}"
+            if (burn := gun.prop("DamageOverTime").get("TotalDamage")):
+                damage = f"({number(data['Damage'])} + {number(burn)}) × {gun.pellets}" if gun.pellets > 1 else f"{damage} + {number(burn)}"
+            if (arc := gun.prop("Shrapnel").get("Damage")):
+                damage += f", соседям {number(arc)}"
             multi = data["PrecisionDamageMulti"]
             rows.append([f"**{item['name']}**", damage, f"×{number(3 * multi)} / ×{number(5 * multi)}", f"{number(x)}–{number(y)}", gun.clip, gun.bullets,
                          number(PACK[slot] / data["CostOfBullet"]), number(data["DefaultReloadTime"]) + " с", goals(item)])
@@ -95,7 +104,8 @@ def main() -> None:
         rows.append([f"**{item['name']}** ({item['hud'].lower()})", item["prototype"], item["role"], item["price"], stock, item["mechanics"]])
     out += ["## Гаджеты (слот инструмента)", "", table(["Гаджет", "Прототип", "Роль", "Чем платишь", "На старте / полный запас", "Механика"], rows), "",
             "Одно применение набора для инструментов дает 30 единиц заряда из 150. Как гаджеты работают по сети: [03-gadgets.md](03-gadgets.md).", ""]
-    out += ["## Детали моделей", "", "Все детали из самой игры, номера из блоков `Gear…Part`.", "",
+    out += ["## Детали моделей", "", "Номера из блоков `Gear…Part` это детали самой игры. Авторы своих моделей: [CREDITS.md](../../pack/CREDITS.md),",
+            "как такие модели вставляются: [06-models.md](06-models.md).", "",
             table(["Предмет", "Номер", "Детали"], [[item["name"], item["id"], model(item)] for item in guns + melee + gadgets]), ""]
     target = ROOT / "docs" / "ru" / "02-arsenal.md"
     target.write_text("\n".join(out), encoding="utf-8", newline="\n")

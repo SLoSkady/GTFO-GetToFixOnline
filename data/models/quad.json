@@ -1,0 +1,27 @@
+{
+  "source": {
+    "uid": "546a84990baa4ca6b8ca3f8a8854e500",
+    "title": "Quad-Barrel Howdah Pistol",
+    "author": "LeiZhang3D",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/546a84990baa4ca6b8ca3f8a8854e500",
+    "sha256": "59fe336781e28037c98d7b8a6422ef569bea1b9b84f9bb11afa3f0e1139434e0"
+  },
+  "axes": {"forward": [-1, 0, 0], "up": [0, 1, 0]},
+  "scale": 0.45,
+  "offset": [-0.008, 0.066, -0.005],
+  "front": 47,
+  "compare": ["Stock_Short_Shotgun_2"],
+  "drop": ["*#17"],
+  "ownHand": true,
+  "keep": ["Shotgun_Shell_Empty_1"],
+  "materials": {"*": {"glow": 0.12}},
+  "bones": {"BreakPoint": ["*#5", "*#31", "*#3", "*#4", "*#0", "*#1", "*#2", "*#6", "*#32", {"of": "*#18", "cut": [[-1, 0.0075, -1], [1, 1, 1]]}]},
+  "points": {
+    "Front_M": [0, 0.06, 0.112],
+    "Front_Flash": [0.055, 0.06, 0.0],
+    "Look": [0, 0.125, -0.08],
+    "LeftHand": [-0.017, -0.143, -0.231],
+    "RightHand": [0.047, -0.1, -0.215]
+  }
+}

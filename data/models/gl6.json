@@ -1,0 +1,26 @@
+{
+  "source": {
+    "uid": "25ba008907ba4f30b2bc9b2911ffc8a4",
+    "title": "Grenade Launcher",
+    "author": "Vlad Dyuhaaa",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/25ba008907ba4f30b2bc9b2911ffc8a4",
+    "sha256": "8c1060e347c3ce51527214bf189ed67972d932aea54c16cf80926877cd483250"
+  },
+  "axes": {"forward": [-0.43396, -0.41545, 0.79943], "up": [0.05415, 0.8737, 0.48344]},
+  "scale": 0.0165,
+  "offset": [-0.306, -0.08, 0.035],
+  "front": 12,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "drop": ["06_low*", "07_low*", "08_low*", "05_low*", "03_low*", "04_low*"],
+  "mag": {"take": ["13_low*", "14_low*"], "pivot": [0, -0.0385, 0]},
+  "cartridges": ["12a_low.00*#25", "12_low.001*", "12a_low.002*", "12_low_*", "12a_low_*", "12_low.002*"],
+  "points": {
+    "Front_M": [0, 0.01, 0.45],
+    "Front_SE": [0.05, 0.0, 0.03],
+    "Front_Flash": [0.05, 0.0, 0.3],
+    "Sight": [0, 0.104, 0.06],
+    "LeftHand": [-0.063, -0.15, 0.22],
+    "RightHand": [0.047, -0.075, -0.26]
+  }
+}

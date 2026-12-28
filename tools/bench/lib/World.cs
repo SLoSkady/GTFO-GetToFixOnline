@@ -213,34 +213,6 @@ public static class World
         if (free == 0) throw new Exception("Рядом нет ровной стены");
     }
 
-    /// <summary>
-    /// Стена, от которой вдоль нормали дальше всего тянется свободное место с полом. Ищем от нескольких точек линии тира:
-    /// луч дальнобойной мины должен идти над полом, иначе врагов перед ней не расставить.
-    /// </summary>
-    public static void LongWall(Vector3 from, Vector3 way, out Vector3 point, out Vector3 normal, out float free)
-    {
-        point = normal = Vector3.zero;
-        free = 0;
-        for (float along = 0; along <= 40; along += 4)
-        {
-            Vector3 eye = Floor(from + way * along) + Vector3.up * 1.5f;
-            for (int angle = 0; angle < 360; angle += 5)
-            {
-                Vector3 dir = Quaternion.Euler(0, angle, 0) * Vector3.forward;
-                if (!Physics.Raycast(eye, dir, out RaycastHit hit, 12, LayerManager.MASK_WORLD) || Mathf.Abs(hit.normal.y) > 0.1f) continue;
-                Vector3 start = hit.point + hit.normal * 0.5f;
-                float open = Physics.SphereCast(start, 0.3f, hit.normal, out RaycastHit end, 40, LayerManager.MASK_WORLD) ? end.distance : 40, floor = 0;
-                for (float d = 1; d < open; d += 1)
-                {
-                    if (!Physics.Raycast(start + hit.normal * d, Vector3.down, out RaycastHit ground, 3f, LayerManager.MASK_WORLD) || Mathf.Abs(ground.point.y - eye.y + 1.5f) > 0.6f) break;
-                    floor = d;
-                }
-                if (floor > free) { free = floor; point = hit.point; normal = hit.normal; }
-            }
-        }
-        if (free < 5) throw new Exception("Рядом нет стены со свободным местом перед ней");
-    }
-
     /// <summary>Точка на полу рядом с заданной.</summary>
     public static Vector3 Floor(Vector3 near)
         => Physics.Raycast(near + Vector3.up, Vector3.down, out RaycastHit ground, 5f, LayerManager.MASK_WORLD) ? ground.point : near;

@@ -1,0 +1,25 @@
+{
+  "source": {
+    "uid": "2f6bc2fd38c64a1e96c84ab1d3b9907e",
+    "title": "Gauss rifle \"Iskra\"",
+    "author": "den4ik4irik",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/2f6bc2fd38c64a1e96c84ab1d3b9907e",
+    "sha256": "6b84be275e220b7a85a0a7a3af026561cab2298de459c2e4988ee93e69071eb6"
+  },
+  "axes": {"forward": [0, 0, -1], "up": [0, 1, 0]},
+  "scale": 0.62,
+  "offset": [0, -0.115, 0.015],
+  "front": 19,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "drop": ["magazine_low*", "ammo_low*"],
+  "mag": "nuclear_fuel*",
+  "points": {
+    "Front_M": [0, 0.018, 0.502],
+    "Front_SE": [0.03, 0.03, -0.02],
+    "Front_Flash": [0.03, -0.01, 0.2],
+    "Sight": [0, 0.093, -0.19],
+    "LeftHand": [-0.085, -0.065, 0.18],
+    "RightHand": [0.047, -0.06, -0.225]
+  }
+}

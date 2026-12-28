@@ -2,12 +2,12 @@
   "id": 47121,
   "name": "Stalwart Web M1",
   "hud": "Пенная мина",
-  "description": "Вместо взрыва облако пены: группа, которая задела луч, застывает на месте. Ставь на стену поперек прохода. Урона нет, добивать вам.",
+  "description": "Вместо взрыва пена: кто задел луч и кто рядом с ним, застывает на месте. Ставь на стену поперек прохода. Урона нет, добивать вам.",
   "slot": "tool",
   "prototype": "Пенная мина",
-  "mechanics": "ETC: 45 шариков пены; свой код меняет начинку мины на пенную",
-  "role": "Склеить группу в проходе и расстрелять спокойно",
-  "price": "Не наносит урона, крупному врагу нужно две мины, на старте всего три",
+  "mechanics": "ETC: 30 шариков пены узким пучком; свой код меняет начинку мины на пенную",
+  "role": "Склеить тех, кто первым бежит через проход",
+  "price": "Не наносит урона, облако узкое: большую группу целиком не накроет, на старте всего три",
   "blocks": { "Item": { "parent": 37, "set": { "ClassAmmoCostFactor": 30.0 } } },
   "category": { "parent": 13 },
   "parts": {
@@ -17,8 +17,8 @@
   "etc": { "mine": {
     "Delay": 0.05, "Radius": 2.0, "DistanceMin": 2.5, "DistanceMax": 12, "DamageMin": 0, "DamageMax": 0, "Force": 0,
     "PlacementTime": 0.5, "PlacementCooldown": 1.5, "PickupTime": 0.5,
-    "FoamData": { "BubbleDelay": 0.0, "BubbleCount": 45, "BubbleAngle": 22, "BubbleSpeedMin": 6, "BubbleSpeedMax": 14, "BubbleBatchCooldown": 0.05 },
-    "BeamData": { "Color": "#1E90FFFF", "Width": 1.0, "Length": 9 },
+    "FoamData": { "BubbleDelay": 0.0, "BubbleCount": 30, "BubbleAngle": 13, "BubbleSpeedMin": 5, "BubbleSpeedMax": 9, "BubbleBatchCooldown": 0.05 },
+    "BeamData": { "Color": "#1E90FFFF", "Width": 1.0, "Length": 6 },
     "LightData": { "Color": "#1E90FFFF", "Intensity": 0.05, "Range": 1.2 }
   } },
   "own": { "kind": "mine", "spawn": 126 },

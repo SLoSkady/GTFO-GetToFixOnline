@@ -2,33 +2,36 @@
   "id": 47113,
   "name": "Kovac Strela",
   "hud": "Арбалет",
-  "description": "Стальной болт летит по дуге и не будит комнату. Один выстрел, одна перезарядка: промах стоит двух секунд.",
+  "description": "Пять болтов на весь выход, но их можно подбирать: болт торчит там, куда попал, и выпадает из убитого. Стреляет тихо.",
   "slot": "special",
   "prototype": "Блочный арбалет",
-  "mechanics": "EWC Projectile + Silence: тихий болт летит 85 м/с, на дальней дистанции нужно упреждение",
-  "role": "Бесшумный тяжелый выстрел: скаут падает от одного попадания в тело",
-  "price": "Один болт в магазине, болт летит заметно медленнее пули, шестнадцать выстрелов на весь запас",
-  "blocks": { "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PrecisionMechA2D", "melee_knife_swish_heavy"], "eventOnSemiFire3D": ["PrecisionMechA3D", "melee_knife_swish_heavy"] } } },
+  "mechanics": "EWC Projectile + Silence: тихий болт летит 85 м/с; свой код: болтов всегда пять, их подбирают из стен и из убитых, сумка с патронами новых не дает",
+  "role": "Бесшумный тяжелый выстрел: скаут падает от одного попадания в тело, болт можно вернуть",
+  "price": "Пять болтов, за каждым надо сходить, перезарядка после каждого выстрела",
+  "blocks": {
+    "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PrecisionMechA2D", "melee_knife_swish_heavy"], "eventOnSemiFire3D": ["PrecisionMechA3D", "melee_knife_swish_heavy"] } }
+  },
   "archetype": {
     "parent": 29,
     "set": {
-      "Damage": 43.5, "PrecisionDamageMulti": 1.0, "DamageFalloff": [40, 90], "StaggerDamageMulti": 1.0,
-      "DefaultClipSize": 1, "DefaultReloadTime": 1.9, "CostOfBullet": 14.5, "ShotDelay": 0.2,
-      "HipFireSpread": 2.0, "EquipTransitionTime": 0.6, "AimTransitionTime": 0.3, "RecoilDataID": 12
+      "Damage": 43.5, "PrecisionDamageMulti": 1.0, "DamageFalloff": [40, 90], "StaggerDamageMulti": 1.0, "DefaultClipSize": 1, "DefaultReloadTime": 1.9,
+      "CostOfBullet": 57.5, "ShotDelay": 0.2, "HipFireSpread": 2.0, "EquipTransitionTime": 0.6, "AimTransitionTime": 0.3, "RecoilDataID": 12
     }
   },
   "category": { "parent": 34 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 47113, "MuzzleFlash": 1, "ShellCasing": 5,
-    "Pattern": 9, "Palette": 3, "DecalA": 33, "DecalB": 33,
-    "FrontPart": 40, "ReceiverPart": 10, "StockPart": 1, "SightPart": 21, "FlashlightPart": 3
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 47113, "MuzzleFlash": 1, "Pattern": 9, "Palette": 3, "DecalA": 33, "DecalB": 33,
+    "SightPart": 21, "FlashlightPart": 3
   },
+  "model": "strela",
   "ewc": [
     { "Name": "Silence", "FakeAlertRadius": 6, "AlertRadius": 4, "AlertAmount": 0.25, "WakeupRadius": 2.0, "CrossDoorMode": "None" },
-    { "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 85, "Gravity": 0.8, "HitSize": 0.05, "ModelScale": 0.35,
-      "TrailColor": "#8FD8FFFF", "GlowColor": "#8FD8FFFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 6 }
+    {
+      "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 85, "Gravity": 0.8, "HitSize": 0.05, "ModelScale": 0.35, "TrailColor": "#8FD8FFFF",
+      "GlowColor": "#8FD8FFFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 6
+    }
   ],
-  "own": { "kind": "noflash" },
+  "own": { "kind": "bolt", "count": 5, "radius": 1.4, "shot": "strela/Bolt", "color": "#8FD8FFFF", "sound": "PICK_UP_AMMO" },
   "goals": [["Скаут", "body", 40, 1], ["Б. страйкер", "body", 40, 3], ["Б. страйкер", "head", 40, 2], ["Б. шутер", "head", 40, 2]],
   "compare": { "vanilla": [14, 63], "arsenality": [1012, 1014] }
 }

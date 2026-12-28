@@ -79,6 +79,8 @@ class Gun:
         if self.pellets == 1:
             return 1.0
         chance = random.Random(1)
+        thick = self.prop("Projectile").get("HitSize", 0)  # flames are wider than pellets
+        target = (target[0] + thick, target[1] + thick)
         cone, spread, landed, rounds = self.data["ShotgunConeSize"], self.data["ShotgunBulletSpread"], 0, 300
         for _ in range(rounds):
             for i in range(self.pellets):
@@ -94,14 +96,15 @@ class Gun:
         """Damage of one shot into the body (multi = 0) or into a weak spot with this multiplier, burning included."""
         boom = self.prop("Explosive")
         burn = self.prop("DamageOverTime").get("TotalDamage", 0)
-        if boom:
+        if boom and boom.get("Trigger") != "Kill":  # flames that jump to the neighbours of a dead enemy are a bonus, not counted
             return boom["MaxDamage"] + burn
         factor = max(multi * self.data["PrecisionDamageMulti"], 1) if multi else 1
+        arc = self.prop("Shrapnel").get("Damage", 0)  # measured in the game: one of the jumping arcs goes through the target itself
         landed = self.hits(distance, HEAD if multi else BODY)
         fall = self.fall(distance)
         burn *= 1 if self.prop("DamageOverTime").get("IgnoreFalloff") else fall
         rest = max(self.hits(distance, BODY) - landed, 0) if multi and self.pellets > 1 else 0  # pellets around the head still hit the body
-        return landed * (self.data["Damage"] * fall * factor + burn) + rest * 0.5 * (self.data["Damage"] * fall + burn)
+        return landed * (self.data["Damage"] * fall * factor + burn) + rest * 0.5 * (self.data["Damage"] * fall + burn) + arc
 
     @property
     def clip_time(self) -> float:

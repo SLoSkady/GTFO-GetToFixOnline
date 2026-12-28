@@ -11,7 +11,7 @@ using UnityEngine;
 
 /// <summary>
 /// Делают ли наши гаджеты то, что обещают. Сначала нужен range.cs.
-/// Аргументы: vita (лечит), cache (патроны), echo (метки), pup (турель стреляет и не бьёт своих), sector (направленная мина),
+/// Аргументы: vita (лечит), cache (патроны), echo (метки), pup (турель стреляет и не бьёт своих),
 /// web (пенная мина), pulse (дефибриллятор).
 /// </summary>
 public static class Script
@@ -36,7 +36,6 @@ public static class Script
                 case "cache": yield return Cache(); break;
                 case "echo": yield return Echo(); break;
                 case "pup": yield return Turret(); break;
-                case "sector": yield return Sector(); break;
                 case "web": yield return Web(); break;
                 case "pulse": yield return Pulse(); break;
                 default: Bench.Log("нет такой проверки"); break;
@@ -173,38 +172,6 @@ public static class Script
         foreach (float d in along) all.Add(World.Spawn(id, World.Floor(_from + _way * d + Vector3.Cross(Vector3.up, _way) * side), -_way));
         Bench.Memory["row" + side] = all;
         yield return null;
-    }
-
-    // Мина смотрит вдоль коридора: ставим на стенку невозможно, поэтому берём пол и луч вдоль линии создаём взглядом в стену конца
-    private static IEnumerator Sector()
-    {
-        // Мина крепится к стене и бьёт поперёк, расстояние считаем от мины. Бот проходит через луч и подрывает её раньше времени
-        World.NoBots();
-        yield return 1f;
-        World.LongWall(_from, _way, out Vector3 wall, out Vector3 normal, out float best);
-        Bench.Log($"  стена найдена, перед ней свободно {best:0.0} м");
-        World.Place(World.Floor(wall + normal * 1.2f), -normal);
-        yield return 0.5f;
-        yield return Put(47120, wall - World.Me.FPSCamera.Position);
-        var mine = ((ItemEquippable)Bench.Memory["item"]).Cast<MineDeployerInstance>();
-        Vector3 at = mine.transform.position, way = normal, side = Vector3.Cross(Vector3.up, way);
-        World.Place(World.Floor(at + side * 3 + way * 0.5f), way);
-        yield return 2.2f;
-        var all = new Dictionary<string, EnemyAgent>();
-        foreach (float d in new[] { 3f, 8f, 13f, 20f, 27f })
-            if (d < best - 0.5f) foreach (float s in new[] { 0.6f, 2.4f }) all[$"{d} м вбок {s}"] = World.Spawn(24, World.Floor(at + way * d + side * s), -way);
-        yield return 1f;
-        foreach (var e in all.Values) { e.Damage.HealthMax = e.Damage.Health = 500; foreach (var limb in e.Damage.DamageLimbs) limb.m_health = limb.m_healthMax = 500; }
-        Util.Shot("sector_before");
-        yield return 0.3f;
-        var trigger = World.Spawn(13, World.Floor(at + way * 6), -way, AgentMode.Agressive); // этот пересекает луч
-        yield return 0.2f;
-        if (mine == null || !mine.gameObject.activeInHierarchy || all.Values.Any(e => !e.Alive)) Bench.Log($"  МИНА СРАБОТАЛА РАНЬШЕ ВРЕМЕНИ, урон ниже считать нельзя (убито {all.Values.Count(e => !e.Alive)})");
-        else mine.WantItemAction(World.Me, SyncedItemAction_New.Trigger);
-        yield return 0.35f;
-        Util.Shot("sector_boom");
-        yield return 1.2f;
-        Bench.Log("  урон: " + string.Join("; ", all.Select(p => $"{p.Key}: {500 - p.Value.Damage.Health:0}")));
     }
 
     private static IEnumerator Web()

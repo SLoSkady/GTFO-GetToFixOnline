@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text.Json;
 using Gear;
 using HarmonyLib;
+using Player;
 using UnityEngine;
 
 namespace DuoArsenal;
@@ -19,7 +21,8 @@ public static class Gadgets
     {
         public uint Id { get; set; }
         /// <summary>heal, ammo, sonar, lure: предметы на полу; revive: дефибриллятор; hook: крюк-кошка; mine: мина с другой начинкой;
-        /// shield: складной щит; breach: лом для дверей; noflash: выстрел без вспышки.</summary>
+        /// breach: лом для дверей; noflash: выстрел без вспышки; bolt: арбалет, болты которого подбирают; drum: крутящийся барабан;
+        /// arc: выстрел молнией; flame: струя огня; recoil: выстрел под ноги подбрасывает.</summary>
         public string Kind { get; set; } = "";
         public float Radius { get; set; }
         /// <summary>Раз во сколько секунд предмет работает.</summary>
@@ -31,11 +34,15 @@ public static class Gadgets
         public float Cap { get; set; } = 1;
         public float Angle { get; set; } = 180;
         public float Hold { get; set; } = 0.5f;
-        /// <summary>Метров в секунду.</summary>
+        /// <summary>Метров в секунду. У огнемёта radius это дальность струи, hold сколько секунд горит враг.</summary>
         public float Speed { get; set; }
         public uint Spawn { get; set; }
         /// <summary>Сколько раз двери засчитывается один удар.</summary>
         public int Hits { get; set; } = 1;
+        /// <summary>Сколько всего болтов у арбалета или камор в барабане.</summary>
+        public int Count { get; set; }
+        /// <summary>Какой кусок модели надеть на летящий снаряд: "strela/Bolt".</summary>
+        public string Shot { get; set; } = "";
         public string Color { get; set; } = "#FFFFFFFF";
         /// <summary>Имена звуковых событий игры через запятую, звучат вместе.</summary>
         public string Sound { get; set; } = "";
@@ -67,10 +74,14 @@ public static class Gadgets
         harmony.PatchAll(typeof(Lure));
         harmony.PatchAll(typeof(MineTools));
         harmony.PatchAll(typeof(Hook));
-        harmony.PatchAll(typeof(Shield));
-        Shield.SpareFromProjectiles(harmony);
         harmony.PatchAll(typeof(Breach));
         harmony.PatchAll(typeof(NoFlash));
+        harmony.PatchAll(typeof(GunParts));
+        harmony.PatchAll(typeof(Recoil));
+        harmony.PatchAll(typeof(Gadgets));
+        Shots.Attach();
+        Flames.Attach();
+        Bolts.Attach(harmony);
         Plugin.Logger.LogInfo($"Предметы со своим поведением: {All.Count}");
     }
 
@@ -80,6 +91,19 @@ public static class Gadgets
 
     /// <summary>То же по номеру предмета: у вещей, поставленных на пол как предмет, снаряжения нет.</summary>
     public static Data ById(uint item) => All.TryGetValue(item, out Data data) ? data : null;
+
+    /// <summary>То же по роду поведения.</summary>
+    public static Data ByKind(string kind) => All.Values.FirstOrDefault(item => item.Kind == kind);
+
+    // Общий счётчик кадров для болтов, молний и пламени: у своего игрока ноги обновляются каждый кадр, что бы он ни делал
+    [HarmonyPatch(typeof(PlayerLocomotion), "Update"), HarmonyPostfix]
+    private static void EveryFrame(PlayerLocomotion __instance)
+    {
+        if (!__instance.m_owner.IsLocallyOwned) return;
+        Guard("Болты", () => Bolts.Tick(__instance.m_owner));
+        Guard("Молнии", Shots.Tick);
+        Guard("Пламя", Flames.Tick);
+    }
 
     /// <summary>Видно ли игрока из точки: стены мешают, враги и напарник нет.</summary>
     internal static bool Clear(Vector3 from, Vector3 to) => !Physics.Linecast(from, to, LayerManager.MASK_WORLD);

@@ -2,30 +2,32 @@
   "id": 47103,
   "name": "Drekker Stille 9",
   "hud": "Бесшумный карабин",
-  "description": "Тяжелая дозвуковая пуля в глушителе. Спящие не слышат выстрела, если не стоять к ним вплотную, но несколько выстрелов рядом их растревожат.",
+  "description": "Тихая винтовка для удара в спину. Сзади в голову падает любой мелкий враг и даже скаут, спереди пуля слабая.",
   "slot": "standard",
   "prototype": "ВСС «Винторез»",
-  "mechanics": "EWC Silence: выстрел не будит спящих",
-  "role": "Стелс: головы спящих и скаутов",
-  "price": "Мало патронов, слаб против гигантов и в волнах",
-  "blocks": { "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PistolNoiseA3D", "BurstRifle1shotMechC2D"], "eventOnSemiFire3D": ["PistolNoiseA3D", "BurstRifle1shotMechA3D"] } } },
+  "mechanics": "EWC Silence: выстрел не будит спящих; BackstabMulti ×1,5: выстрел в спину бьет втрое сильнее, а не вдвое",
+  "role": "Стелс: зайти за спину и убить одним выстрелом в голову",
+  "price": "Спереди нужны два выстрела в голову, в волне почти бесполезна",
+  "blocks": {
+    "WeaponAudio": { "parent": 40, "set": { "eventOnSemiFire2D": ["PistolNoiseA3D", "BurstRifle1shotMechC2D"], "eventOnSemiFire3D": ["PistolNoiseA3D", "BurstRifle1shotMechA3D"] } }
+  },
   "archetype": {
     "parent": 1,
     "set": {
-      "Damage": 8.1, "PrecisionDamageMulti": 0.95, "StaggerDamageMulti": 1.25, "DamageFalloff": [17, 55],
-      "DefaultClipSize": 10, "DefaultReloadTime": 2.1, "CostOfBullet": 6.8, "ShotDelay": 0.22,
-      "HipFireSpread": 1.5, "AimSpread": 0.0, "AimTransitionTime": 0.25, "RecoilDataID": 12
+      "Damage": 5.3, "PrecisionDamageMulti": 0.95, "StaggerDamageMulti": 1.25, "DamageFalloff": [17, 55], "DefaultClipSize": 10, "DefaultReloadTime": 2.1,
+      "CostOfBullet": 8.2, "ShotDelay": 0.22, "HipFireSpread": 1.5, "AimSpread": 0.0, "AimTransitionTime": 0.25, "RecoilDataID": 12
     }
   },
   "category": { "parent": 1 },
   "parts": {
-    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 47103, "MuzzleFlash": 1, "ShellCasing": 5,
-    "Pattern": 9, "Palette": 8, "DecalA": 10, "DecalB": 10,
-    "FrontPart": 24, "ReceiverPart": 9, "StockPart": 3, "SightPart": 21, "MagPart": 20, "FlashlightPart": 5
+    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 47103, "MuzzleFlash": 1, "ShellCasing": 5, "Pattern": 9, "Palette": 8, "DecalA": 10, "DecalB": 10,
+    "SightPart": 21, "FlashlightPart": 5
   },
+  "model": "stille",
   "ewc": [
-    { "Name": "Silence", "FakeAlertRadius": 8, "AlertRadius": 5, "AlertAmount": 0.34, "WakeupRadius": 2.5, "CrossDoorMode": "None" }
+    { "Name": "Silence", "FakeAlertRadius": 8, "AlertRadius": 5, "AlertAmount": 0.34, "WakeupRadius": 2.5, "CrossDoorMode": "None" },
+    { "Name": "BackstabMulti", "BackstabDamageMulti": 1.5 }
   ],
-  "goals": [["Страйкер", "head", 20, 1], ["Страйкер", "body", 5, 3], ["Шутер", "head", 20, 1], ["Скаут", "head", 15, 2], ["Чарджер", "body", 5, 4]],
+  "goals": [["Страйкер", "head", 15, 2], ["Шутер", "head", 15, 2], ["Скаут", "head", 15, 3], ["Страйкер", "body", 15, 4]],
   "compare": { "vanilla": [41], "arsenality": [1009] }
 }

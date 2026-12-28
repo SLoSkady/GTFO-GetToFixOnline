@@ -1,28 +1,38 @@
 {
   "id": 47104,
   "name": "Hanaway MR14",
-  "hud": "Марксманская винтовка",
-  "description": "Точная самозарядная винтовка под мощный патрон. Скаут падает от одного попадания в голову, часть урона проходит через броню.",
+  "hud": "Гаусс-винтовка",
+  "description": "Разгоняет болванку магнитами треть секунды, зато она проходит сквозь стены и трех врагов подряд. Лучше всего бьет по меткам напарника.",
   "slot": "standard",
-  "prototype": "M14 EBR",
-  "mechanics": "EWC ArmorPierce 0,3: часть брони не считается",
-  "role": "Шутеры и скауты на дистанции: скаут с одного попадания в голову",
-  "price": "Десять патронов, маленький запас, сильная отдача, долгая перезарядка",
+  "prototype": "Ручной рельсотрон",
+  "mechanics": "EWC WallPierce: пуля проходит сквозь стены, если к врагу есть открытый путь; пробивает три цели (поле блока); разгон 0,3 с",
+  "role": "Стрельба сквозь стены по отмеченным врагам, пробить строй",
+  "price": "Каждый выстрел ждет разгона, голова больше не гарантирует убийства, маленький запас",
+  "blocks": {
+    "WeaponAudio": {
+      "parent": 34,
+      "set": {
+        "eventOnSemiFire2D": ["GaussPistolBodyA", "GaussPistolMechA", "GaussPistolNoiseA", "GaussPistolReverb", "dmr_kick_semi_a"],
+        "eventOnSemiFire3D": ["GaussPistolBodyA3D", "GaussPistolMechA3D", "GaussPistolNoiseA3D", "GaussPistolReverb3D"], "eventOnChargeup2D": ["GaussPistolChargeUp"],
+        "eventOnChargeup3D": ["GaussPistolChargeUp"], "eventOnChargeupEnd2D": "GaussPistolChargeUpEnd", "eventOnChargeupEnd3D": "GaussPistolChargeUpEnd"
+      }
+    }
+  },
   "archetype": {
     "parent": 25,
     "set": {
-      "Damage": 10.4, "PrecisionDamageMulti": 1.4, "DamageFalloff": [40, 90],
-      "DefaultClipSize": 10, "DefaultReloadTime": 2.9, "CostOfBullet": 9.6, "ShotDelay": 0.36,
-      "HipFireSpread": 3.5, "EquipTransitionTime": 0.7, "AimTransitionTime": 0.3, "RecoilDataID": 7
+      "Damage": 6.9, "PrecisionDamageMulti": 0.85, "DamageFalloff": [40, 90], "DefaultClipSize": 10, "DefaultReloadTime": 2.9, "CostOfBullet": 10.5, "ShotDelay": 0.2,
+      "HipFireSpread": 3.5, "EquipTransitionTime": 0.7, "AimTransitionTime": 0.3, "RecoilDataID": 7, "SpecialChargetupTime": 0.3, "PiercingBullets": true,
+      "PiercingDamageCountLimit": 3
     }
   },
   "category": { "parent": 4 },
   "parts": {
-    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 34, "MuzzleFlash": 34, "ShellCasing": 3,
-    "Pattern": 14, "Palette": 13, "DecalA": 18, "DecalB": 18,
-    "FrontPart": 19, "ReceiverPart": 8, "StockPart": 2, "SightPart": 4, "MagPart": 20, "FlashlightPart": 3
+    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 47104, "MuzzleFlash": 36, "Pattern": 14, "Palette": 13, "DecalA": 18,
+    "DecalB": 18, "SightPart": 4, "FlashlightPart": 3
   },
-  "ewc": [{ "Name": "ArmorPierce", "Pierce": 0.3, "Type": "OverPierce" }],
-  "goals": [["Скаут", "head", 40, 1], ["Страйкер", "body", 40, 2], ["Шутер", "body", 40, 3], ["Б. шутер", "head", 40, 6]],
+  "model": "mr14",
+  "ewc": [{ "Name": "WallPierce", "RequireOpenPath": true }],
+  "goals": [["Страйкер", "body", 40, 3], ["Страйкер", "head", 40, 2], ["Шутер", "head", 40, 2], ["Скаут", "head", 40, 3]],
   "compare": { "vanilla": [5, 41], "arsenality": [1023, 1027] }
 }

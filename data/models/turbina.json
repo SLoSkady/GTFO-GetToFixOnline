@@ -1,0 +1,26 @@
+{
+  "source": {
+    "uid": "828f73499e834515816c2ce4dc3d8ac3",
+    "title": "Rotary Cannon Machine Gun",
+    "author": "SpatialNeglect",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/828f73499e834515816c2ce4dc3d8ac3",
+    "sha256": "96480fe95320be7d22680943582e826cfbf06be08f44360ca4659e29879e92eb"
+  },
+  "axes": {"forward": [-1, 0, 0], "up": [0, 1, 0]},
+  "scale": 0.001,
+  "offset": [0.0115, -0.015, 0.1],
+  "front": 18,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "drop": ["*ammo round.0[0-3]*#3", "*#5", "*#6", "*#7", "*#8", "*#9"],
+  "mag": ["magazine*", "*#10", "*#11", "*#12"],
+  "bones": {"Barrels@": {"take": ["barrels*"], "pivot": [0, 0.0265, 0]}, "a_Bolt": ["bolt carrier*"]},
+  "points": {
+    "Front_M": [0, 0.026, 0.6],
+    "Front_SE": [0.02, 0.04, 0.03],
+    "Front_Flash": [0.03, -0.005, 0.18],
+    "Sight": [0, 0.06, -0.03],
+    "LeftHand": [-0.071, -0.055, 0.1],
+    "RightHand": [0.047, -0.064, -0.224]
+  }
+}

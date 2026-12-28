@@ -1,0 +1,29 @@
+{
+  "id": 47108,
+  "name": "Buckland Q4",
+  "hud": "Четырехстволка",
+  "description": "Четыре ствола, четыре выстрела так быстро, как жмешь. Отдача отбрасывает назад: выстрел под ноги подкинет вверх.",
+  "slot": "special",
+  "prototype": "Четырехствольный обрез (хаудах)",
+  "mechanics": "Быстрый полуавтомат на четыре патрона; EWC Push: каждый выстрел толкает стрелка назад; свой код: выстрел под ноги подбрасывает выше обычного прыжка",
+  "role": "Мгновенный урон в упор и рывок назад из окружения",
+  "price": "Четыре выстрела и долгая перезарядка, дальше 7 м бесполезна, нет прицела",
+  "archetype": {
+    "parent": 33,
+    "set": {
+      "Damage": 3.2, "PrecisionDamageMulti": 0.8, "DamageFalloff": [3, 13], "StaggerDamageMulti": 2.0, "DefaultClipSize": 4, "DefaultReloadTime": 2.8, "CostOfBullet": 11.0,
+      "ShotDelay": 0.14, "ShotgunBulletCount": 10, "ShotgunConeSize": 2, "ShotgunBulletSpread": 1, "HipFireSpread": 1.0, "EquipTransitionTime": 0.35,
+      "AimTransitionTime": 0.25, "RecoilDataID": 50
+    }
+  },
+  "category": { "parent": 6 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 110, "ItemFPSSettings": 43, "AudioSetting": 46, "MuzzleFlash": 4, "ShellCasing": 4, "Pattern": 13, "Palette": 5, "DecalA": 18, "DecalB": 18,
+    "FlashlightPart": 2
+  },
+  "model": "quad",
+  "ewc": [{ "Name": "Push", "Force": 5.5, "Offset": [180, 0], "VerticalScale": 0, "HorizontalCap": 9, "Trigger": "Fire" }],
+  "own": { "kind": "recoil", "speed": 13.5 },
+  "goals": [["Страйкер", "body", 3, 1], ["Чарджер", "body", 3, 2], ["Б. страйкер", "body", 3, 4]],
+  "compare": { "vanilla": [56, 13], "arsenality": [1026, 1035] }
+}

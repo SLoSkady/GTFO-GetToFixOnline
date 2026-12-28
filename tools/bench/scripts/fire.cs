@@ -37,6 +37,8 @@ public static class Script
             if (gun == null) { Bench.Log(id + ": это не огнестрел"); continue; }
             var a = gun.ArchetypeData;
             Bench.Log($"## {id} {gun.PublicName}: урон {a.Damage}, точность {a.PrecisionDamageMulti}, спад {a.DamageFalloff.x}-{a.DamageFalloff.y}, дроби {Mathf.Max(1, a.ShotgunBulletCount)}, магазин {gun.GetMaxClip()}");
+            var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage;
+            int Rounds() => gun.GetCurrentClip() + ammo.GetBulletsInPack(gun.AmmoType); // у пулемёта с лентой магазин не меняется
             Keys.Hold(InputAction.Aim);
             yield return 0.7f;
             foreach (float d in distances)
@@ -55,18 +57,19 @@ public static class Script
                     float dist = Vector3.Distance(me.FPSCamera.Position, aim);
                     int pellets = Mathf.Max(1, a.ShotgunBulletCount), rounds = pellets > 1 ? Mathf.Min(6, gun.GetMaxClip()) : 1; // дробь летит случайно: сравниваем среднее
                     float before = enemy.Damage.Health;
-                    int clip = gun.GetCurrentClip(), shots = 0;
+                    int clip = Rounds(), shots = 0;
                     for (int round = 0; round < rounds; round++)
                     {
-                        int loaded = gun.GetCurrentClip();
+                        int loaded = Rounds();
                         Keys.Hold(InputAction.Fire); // держим до первого выстрела: некоторым пушкам нужна раскрутка
                         float until = Time.realtimeSinceStartup + 1.5f + a.SpecialChargetupTime;
-                        while (gun.GetCurrentClip() == loaded && Time.realtimeSinceStartup < until) { Look(aim); yield return null; }
+                        while (Rounds() == loaded && Time.realtimeSinceStartup < until) { Look(aim); yield return null; }
                         Keys.Release(InputAction.Fire);
                         // Очередь из трёх уводит ствол отдачей, поэтому целимся до последней пули
                         for (until = Time.realtimeSinceStartup + Mathf.Max(0.35f, a.ShotDelay + 0.1f); Time.realtimeSinceStartup < until;) { Look(aim); yield return null; }
                     }
-                    shots = clip - gun.GetCurrentClip();
+                    shots = clip - Rounds();
+                    yield return d / 40; // снаряд летит, а не попадает сразу
                     float lost = before - Mathf.Max(0, enemy.Damage.Health);
                     float fall = Mathf.Max(1 - Mathf.Clamp01((dist - a.DamageFalloff.x) / (a.DamageFalloff.y - a.DamageFalloff.x)), 0.1f);
                     float expected = a.Damage * pellets * shots * fall * (part == "Head" ? Mathf.Max(limb.m_weakspotDamageMulti * a.PrecisionDamageMulti, 1) : 1);
@@ -85,13 +88,13 @@ public static class Script
             Look(range[0] + range[1] * 60 + Vector3.up * 12);
             yield return 0.2f;
             float start = 0, last = 0;
-            int left = gun.GetCurrentClip(), first = left;
+            int left = Rounds(), first = left;
             Keys.Hold(InputAction.Fire);
             float stop = Time.realtimeSinceStartup + 3;
             while (Time.realtimeSinceStartup < stop && left > 0)
             {
                 yield return null;
-                int now = gun.GetCurrentClip();
+                int now = Rounds();
                 if (now == left) continue;
                 last = Time.time;
                 if (start == 0) { start = last; first = now; }

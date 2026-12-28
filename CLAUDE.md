@@ -27,10 +27,12 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
   (all goals must say ok) and `tools/concepts.py` (rewrites `docs/ru/02-arsenal.md`), `tools/mod_list.py` (table in `04-friend.md`).
 - `py -3 -I tools/friend_pack.py`: one archive for the second player (mod list `.r2z`, our zip, instructions from `tools/friend_readme.txt`)
   in `.work/release`. Needs one start of the profile `DuoArsenal` with the new version.
-- Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
+- Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number (7 and 16 = 47107 removed, 47130 Volta).
+- Own 3D models: recipes in `data/models`, `tools/models.py fetch|list|look|build` with `.work/tools/pyenv/Scripts/python.exe -X utf8` -> `.work/models/built/*.dam`
+  (not in git, only in the release zip). Loaded by `Models.cs`. Guide for the user: `docs/ru/06-models.md`. Only CC0 / CC BY, authors go to `pack/CREDITS.md` by themselves.
 - Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
   `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,
-  `gadgets`, `shield`, `lure`, `hook`, `walls` (enemy hits through walls, arguments at its top), `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
+  `bolts` (all bolts of the crossbow), `partner_bolts`, `flames`, `gadgets`, `lure`, `hook`, `walls` (enemy hits through walls, arguments at its top), `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `abort` (back to the lobby, then `drop` for a second level), `quit`. One script at a time: they share the player.
 - The user tests with `tools/dev.cmd`. New version: raise it in `pack/manifest.json`, write `pack/CHANGELOG.md`, build, GitHub release with the zip.
 
 ## Traps already found
@@ -57,6 +59,17 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - ToolBugFix, already in the profiles, contains DoorEnemyFixUpdated (deprecated) and BioScannerFix: do not add them.
 - Test runs have the volume at 0 and the sound engine drops silent voices: a sound that "does not play" there proves nothing.
   Audio set 28 (flare gun) is empty, a gun with it is mute.
+
+- EWC live edit: `DataAPI.ReadDirectory(folder, false)` rereads weapon properties in the running game, own numbers and blocks can be changed by reflection:
+  tune first, write into the files afterwards. A restart costs three minutes.
+- No gun fires while the player is in the air. EWC `Push` upwards therefore blocks shooting: `Recoil.cs` lifts the player only for shots at the floor.
+- Several pellets per shot need `BaseItem` 110, 108 and 109 fire one. `ShellCasing` may be left out: no casing flies.
+- EWC projectiles are pooled and shared by all guns: whatever is changed on one must be changed back (`Shots.cs`).
+- The game kept a cut flamethrower: `Fx_BurningEffect` and `BurnableSkinnedMesh` on every enemy (`Flames.cs`). Engine functions stripped from the game
+  can still be called with `IL2CPP.ResolveICall`.
+- Never end a test expedition as a success (`TryEndPlaying` with 2, `ExpeditionSuccess`): the game reports it to its server and the user's
+  progress counts it. `abort.cs` sends 0.
+- Checkpoint test: `CheckpointManager.StoreCheckpoint` + `SNet.Capture.CaptureGameState(Checkpoint)`, then state `ExpeditionFail` and `ReloadCheckpoint`.
 
 ## Code conventions
 - C# comments in Russian, one header comment per class; commits in English with the attribution line from the system reminder.

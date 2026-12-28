@@ -52,6 +52,7 @@ public sealed class Plugin : BasePlugin
         WeaponData.Load(liveEdit);
         ToolData.Load();
         PartTransforms.Attach(harmony);
+        Models.Attach(harmony);
         Gadgets.Attach(harmony);
         FairHits.Attach(harmony, Config);
         Log.LogMessage($"DuoArsenal {PackVersion.Value}, data {DataHash}");

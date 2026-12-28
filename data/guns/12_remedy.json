@@ -11,23 +11,26 @@
   "archetype": {
     "parent": 29,
     "set": {
-      "Damage": 0.2, "PrecisionDamageMulti": 1.0, "DamageFalloff": [60, 100], "StaggerDamageMulti": 1.0,
-      "DefaultClipSize": 5, "DefaultReloadTime": 2.6, "CostOfBullet": 13.0, "ShotDelay": 0.7,
-      "HipFireSpread": 2.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.3, "RecoilDataID": 12
+      "Damage": 0.2, "PrecisionDamageMulti": 1.0, "DamageFalloff": [60, 100], "StaggerDamageMulti": 1.0, "DefaultClipSize": 5, "DefaultReloadTime": 2.6,
+      "CostOfBullet": 13.0, "ShotDelay": 0.7, "HipFireSpread": 2.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.3, "RecoilDataID": 12
     }
   },
   "category": { "parent": 34 },
   "parts": {
-    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 47, "AudioSetting": 40, "MuzzleFlash": 1, "ShellCasing": 1,
-    "Pattern": 7, "Palette": 2, "DecalA": 26, "DecalB": 26,
-    "FrontPart": 15, "ReceiverPart": 1, "StockPart": 9, "SightPart": 19, "MagPart": 13, "FlashlightPart": 2
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 47, "AudioSetting": 40, "MuzzleFlash": 1, "Pattern": 7, "Palette": 2, "DecalA": 26, "DecalB": 26,
+    "SightPart": 19, "FlashlightPart": 2
   },
+  "model": "remedy",
   "ewc": [
     { "Name": "HealthMod", "HealthChangeRel": 0.08, "ApplyToTarget": true, "Trigger": "HitPlayer" },
-    { "Name": "DamageOverTime", "TotalDamage": 21.6, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.3, "FriendlyDamageMulti": 0, "Duration": 6, "TickRate": 2,
-      "GlowColor": "#5AFF7AFF", "GlowIntensity": 1.0, "GlowRange": 2.0, "Trigger": "HitEnemy" },
-    { "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 110, "Gravity": 0.3, "HitSize": 0.05, "HitSizeFriendly": 0.25, "ModelScale": 0.3,
-      "TrailColor": "#5AFF7AFF", "GlowColor": "#5AFF7AFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 5 }
+    {
+      "Name": "DamageOverTime", "TotalDamage": 21.6, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.3, "FriendlyDamageMulti": 0, "Duration": 6, "TickRate": 2,
+      "GlowColor": "#5AFF7AFF", "GlowIntensity": 1.0, "GlowRange": 2.0, "Trigger": "HitEnemy"
+    },
+    {
+      "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 110, "Gravity": 0.3, "HitSize": 0.05, "HitSizeFriendly": 0.25, "ModelScale": 0.3,
+      "TrailColor": "#5AFF7AFF", "GlowColor": "#5AFF7AFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 5
+    }
   ],
   "own": { "kind": "noflash" },
   "goals": [["Страйкер", "body", 20, 1], ["Скаут", "body", 20, 2]],

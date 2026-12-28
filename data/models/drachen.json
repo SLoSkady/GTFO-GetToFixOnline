@@ -1,0 +1,25 @@
+{
+  "source": {
+    "uid": "54cfc00c288a425c85c038089f74dd72",
+    "title": "BFG ChainSmoker",
+    "author": "TooManyDemons",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/54cfc00c288a425c85c038089f74dd72",
+    "sha256": "57a7ea7fe8e115cb7afd1ce5089ad8fee97c3e1f87dd921458bf9e13570d69c7"
+  },
+  "axes": {"forward": [0, 0, 1], "up": [0, 1, 0]},
+  "scale": 0.28,
+  "offset": [0.011, -0.08, 0.27],
+  "front": 12,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "drop": [{"box": [[-0.1, -0.05, -0.06], [0.1, 0.2, 0.05]]}, {"box": [[-0.1, -0.05, 0.1], [0.1, 0.2, 0.18]]}],
+  "mag": "FuelTank*",
+  "points": {
+    "Front_M": [0, -0.06, 0.655],
+    "Front_SE": [0.05, 0.0, 0.1],
+    "Front_Flash": [0.055, -0.04, 0.3],
+    "Sight": [0, 0.026, 0.035],
+    "LeftHand": [-0.075, -0.16, 0.24],
+    "RightHand": [0.047, -0.014, -0.224]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "source": {
+    "uid": "2d0d3410970d49c6865d00be15048f72",
+    "title": "Sci-Fi AK Rifle gameready",
+    "author": "Egor Likhachev",
+    "license": "CC BY 4.0",
+    "url": "https://sketchfab.com/3d-models/2d0d3410970d49c6865d00be15048f72",
+    "sha256": "b3f522c235c7048660c223a89db4c4fac7b96cacfbb714d6e124e43032b4e2a7"
+  },
+  "axes": {"forward": [-1, 0, 0], "up": [0, 1, 0]},
+  "scale": 0.25,
+  "offset": [0, 0.018, 0.045],
+  "front": 15,
+  "compare": ["Stock_Precision_2_GripAlign"],
+  "mag": [{"box": [[-0.02, -0.2, -0.02], [0.02, 0.005, 0.125]]}],
+  "points": {
+    "Front_M": [0, 0.018, 0.478],
+    "Front_SE": [0.02, 0.04, 0.03],
+    "Front_Flash": [0.024, 0.0, 0.2],
+    "Sight": [0, 0.079, -0.05],
+    "LeftHand": [-0.069, -0.058, 0.115],
+    "RightHand": [0.047, -0.064, -0.224]
+  },
+  "materials": {"*": {"bright": 0.42, "saturation": 0.9}}
+}
