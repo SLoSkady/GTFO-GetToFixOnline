@@ -3,7 +3,6 @@ using System.Collections;
 using DuoArsenal.TestBench;
 using Gear;
 using Player;
-using SNetwork;
 using UnityEngine;
 
 /// <summary>Вид от третьего лица: бот получает пушку в руки, камера смотрит на него сбоку.  Аргументы: номера снаряжения.</summary>
@@ -12,17 +11,10 @@ public static class Script
     public static IEnumerator Run()
     {
         World.God();
-        PlayerAgent bot = Find();
-        if (bot == null)
-        {
-            SNet.Slots.SetSlotPermission(1, SNet_PlayerSlotManager.SlotPermission.Bot); // у игрока в настройках «только люди»
-            yield return 0.5f;
-            PlayerManager.Current.SpawnBot();
-            for (int i = 0; i < 100 && (bot = Find()) == null; i++) yield return 0.1f;
-            if (bot == null) throw new Exception("Бот не появился");
-            yield return 2f;
-        }
-        bot.GetComponent<PlayerAIBot>()?.SetEnabled(false); // пусть стоит на месте
+        yield return World.NeedBot();
+        PlayerAgent bot = World.Bot();
+        foreach (PlayerAgent each in PlayerManager.PlayerAgentsInLevel) // пусть стоят на месте и не заслоняют камеру
+            if (each != null && each.Owner.IsBot) each.GetComponent<PlayerAIBot>()?.SetEnabled(false);
         yield return World.Wield(InventorySlot.GearMelee);
         if (!World.Me.Inventory.FlashlightEnabled) Keys.Tap(InputAction.Flashlight);
         foreach (string arg in Bench.Args)
@@ -50,11 +42,5 @@ public static class Script
             Util.Shot(arg + "_third");
             yield return 0.4f;
         }
-    }
-
-    private static PlayerAgent Find()
-    {
-        foreach (PlayerAgent agent in PlayerManager.PlayerAgentsInLevel) if (agent != null && agent.Owner.IsBot) return agent;
-        return null;
     }
 }

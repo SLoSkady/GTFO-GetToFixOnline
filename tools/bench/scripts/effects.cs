@@ -181,16 +181,8 @@ public static class Script
 
     private static IEnumerator Heal()
     {
+        yield return World.NeedBot();
         PlayerAgent bot = World.Bot();
-        if (bot == null)
-        {
-            SNet.Slots.SetSlotPermission(1, SNet_PlayerSlotManager.SlotPermission.Bot);
-            yield return 0.5f;
-            PlayerManager.Current.SpawnBot();
-            for (int i = 0; i < 100 && (bot = World.Bot()) == null; i++) yield return 0.1f;
-            if (bot == null) throw new Exception("Бот не появился");
-            yield return 2f;
-        }
         bot.GetComponent<PlayerAIBot>()?.SetEnabled(false);
         yield return World.Equip(47112);
         var gun = World.Item.Cast<BulletWeapon>();

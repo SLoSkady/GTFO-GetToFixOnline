@@ -7,7 +7,6 @@ using DuoArsenal.TestBench;
 using Enemies;
 using Gear;
 using Player;
-using SNetwork;
 using UnityEngine;
 
 /// <summary>
@@ -130,28 +129,42 @@ public static class Script
         Bench.Log($"  без врагов за 6 с: заряд {charge:0.0} -> {gun.m_ammo:0.0}");
     }
 
+    // Второй номер это обычная турель игры: на ней видно, что проверка вообще ловит урон по своим
     private static IEnumerator Turret()
     {
-        yield return Put(47122, Down);
-        float placed = Time.time;
-        var gun = ((ItemEquippable)Bench.Memory["item"]).Cast<SentryGunInstance>();
-        World.Place(_from - _way * 1.2f, _way);
-        var enemy = World.Spawn(13, World.Floor(_from + _way * 9), -_way, AgentMode.Agressive);
-        enemy.Damage.HealthMax = enemy.Damage.Health = 400;
-        foreach (var limb in enemy.Damage.DamageLimbs) limb.m_health = limb.m_healthMax = 400;
-        float charge = gun.m_ammo, until = Time.time + 8, first = 0;
-        while (Time.time < until && enemy.Alive)
+        foreach (uint id in new uint[] { 47122, 24 })
         {
-            if (first == 0 && gun.m_ammo < charge) { first = Time.time; Bench.Log($"  первый выстрел через {first - placed:0.00} с после установки"); Util.Shot("pup_fire"); }
-            yield return null;
+            foreach (var old in World.Enemies()) World.Remove(old);
+            foreach (var old in World.Placed()) World.Take(old);
+            World.Place(_from, _way);
+            yield return 0.5f;
+            yield return Put(id, Down);
+            float placed = Time.time;
+            var gun = ((ItemEquippable)Bench.Memory["item"]).Cast<SentryGunInstance>();
+            World.Place(_from - _way * 1.2f, _way);
+            var enemy = World.Spawn(13, World.Floor(_from + _way * 9), -_way, AgentMode.Agressive);
+            enemy.Damage.HealthMax = enemy.Damage.Health = 2000;
+            foreach (var limb in enemy.Damage.DamageLimbs) limb.m_health = limb.m_healthMax = 2000;
+            float charge = gun.m_ammo, until = Time.time + 6, first = 0;
+            while (Time.time < until)
+            {
+                if (first == 0 && gun.m_ammo < charge) { first = Time.time; Util.Shot("pup_fire_" + id); }
+                yield return null;
+            }
+            float shots = (charge - gun.m_ammo) / gun.CostOfBullet;
+            Bench.Log($"  {id}: первый выстрел через {first - placed:0.00} с, за {Time.time - first:0.0} с урон {2000 - enemy.Damage.Health:0.0}, выстрелов {shots:0} из {charge / gun.CostOfBullet:0}");
+            // Свой на линии огня: стоим вплотную перед стволом, пока враг далеко
+            World.Remove(enemy);
+            World.Place(World.Floor(gun.transform.position + _way * 1.2f), _way);
+            enemy = World.Spawn(13, World.Floor(_from + _way * 13), -_way, AgentMode.Agressive);
+            enemy.Damage.HealthMax = enemy.Damage.Health = 2000;
+            World.Blocked();
+            charge = gun.m_ammo;
+            float mine = 0;
+            until = Time.time + 4;
+            while (Time.time < until && Vector3.Distance(enemy.Position, World.Me.Position) > 3.5f) { mine += World.Blocked(); yield return null; }
+            Bench.Log($"    стою перед стволом: турель сделала {(charge - gun.m_ammo) / gun.CostOfBullet:0} выстрелов, урон мне {mine:0.00}");
         }
-        Bench.Log($"  за {Time.time - first:0.0} с: урон {400 - enemy.Damage.Health:0.0}, выстрелов {(charge - gun.m_ammo) / gun.CostOfBullet:0}, заряд {charge:0.0} -> {gun.m_ammo:0.0}");
-        // Свой на линии огня: стоим между турелью и врагом
-        World.Blocked();
-        World.Place(_from + _way * 3.5f, _way);
-        float hp = enemy.Damage.Health;
-        yield return 2.5f;
-        Bench.Log($"  стою на линии огня 2,5 с: урон мне {World.Blocked():0.00} (в том числе от врага), турель потратила {(charge - gun.m_ammo) / gun.CostOfBullet:0} выстрелов всего");
     }
 
     private static IEnumerator Row(uint id, float[] along, float side)
@@ -227,22 +240,14 @@ public static class Script
 
     private static IEnumerator Pulse()
     {
+        yield return World.NeedBot();
         PlayerAgent bot = World.Bot();
-        if (bot == null)
-        {
-            for (int i = 1; i < 4; i++) SNet.Slots.SetSlotPermission(i, SNet_PlayerSlotManager.SlotPermission.Bot);
-            yield return 0.5f;
-            PlayerManager.Current.SpawnBot();
-            for (int i = 0; i < 150 && (bot = World.Bot()) == null; i++) yield return 0.1f;
-            if (bot == null) throw new Exception("Бот не появился");
-            yield return 2f;
-        }
         yield return World.Equip(47125);
         var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage.ClassAmmo;
         Vector3 way = World.LongestLine(bot.Position, out float free);
         World.Place(World.Floor(bot.Position + way * Mathf.Min(free - 0.5f, 3.2f)), -way);
         yield return 0.5f;
-        bot.Damage.SendSetDead(true);
+        bot.Damage.OnIncomingDamage(100f, 100f, World.Me); // SendSetDead для бота падает с ошибкой внутри игры
         yield return 2.5f;
         Vector3 body = bot.Position + Vector3.up * 0.4f;
         World.Me.FPSCamera.SetLookDirection((body - World.Me.FPSCamera.Position).normalized);

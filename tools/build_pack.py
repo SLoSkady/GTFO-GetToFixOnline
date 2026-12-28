@@ -98,9 +98,9 @@ def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, lis
             for field in MODES.values():
                 change[field] = item_id
         if "meleeArchetype" in item:
-            add("MeleeArchetype", item_id, item["meleeArchetype"], where, name=tag, PublicName=item["hud"], Description=item.get("description", ""))
+            add("MeleeArchetype", item_id, item["meleeArchetype"], where, name=tag, PublicName=item["hud"])
             change["MeleeArchetype"] = item_id
-        if "archetype" not in item and "meleeArchetype" not in item:  # tools without an archetype show the texts of their category
+        if "archetype" not in item:  # melee weapons and most tools show the texts of their category
             change.update(PublicName=item["hud"], Description=item["description"])
         add("GearCategory", item_id, {"parent": category["parent"], "set": change}, where, name=tag)
         parts["Category"] = item_id

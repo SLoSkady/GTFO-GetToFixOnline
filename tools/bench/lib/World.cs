@@ -74,6 +74,28 @@ public static class World
         return null;
     }
 
+    /// <summary>Бот вместо напарника: разрешаем его во всех слотах, и через 5-8 секунд игра приводит его сама.</summary>
+    public static IEnumerator NeedBot()
+    {
+        if (Bot() != null) yield break;
+        for (int i = 1; i < 4; i++) SNetwork.SNet.Slots.SetSlotPermission(i, SNetwork.SNet_PlayerSlotManager.SlotPermission.Bot);
+        for (int i = 0; i < 150 && Bot() == null; i++) yield return 0.1f;
+        if (Bot() == null) throw new Exception("Бот не появился");
+        yield return 2f;
+    }
+
+    /// <summary>Убрать ботов: они мешают замерам. Вернутся сами, если снова разрешить их в слотах.</summary>
+    public static void NoBots()
+    {
+        for (int i = 1; i < 4; i++) SNetwork.SNet.Slots.SetSlotPermission(i, SNetwork.SNet_PlayerSlotManager.SlotPermission.Human);
+    }
+
+    /// <summary>Убрать всю пену с уровня.</summary>
+    public static void NoFoam()
+    {
+        foreach (GlueGunProjectile blob in UnityEngine.Object.FindObjectsOfType<GlueGunProjectile>()) blob.SyncDestroy();
+    }
+
     /// <summary>
     /// Снаряжение по номеру блока PlayerOfflineGear. К номеру можно дописать замену деталей, чтобы примерить её без перезапуска:
     /// 47101:SightPart=20,MagPart=5
@@ -163,6 +185,22 @@ public static class World
             if (floor > length) { length = floor; best = way; }
         }
         return best;
+    }
+
+    /// <summary>Стена рядом с точкой, перед которой больше всего свободного места: для мин, которые бьют вдоль луча.</summary>
+    public static void Wall(Vector3 feet, out Vector3 point, out Vector3 normal, out float free)
+    {
+        point = normal = Vector3.zero;
+        free = 0;
+        Vector3 eye = feet + Vector3.up * 1.6f;
+        for (int angle = 0; angle < 360; angle += 5)
+        {
+            Vector3 way = Quaternion.Euler(0, angle, 0) * Vector3.forward;
+            if (!Physics.Raycast(eye, way, out RaycastHit hit, 12, LayerManager.MASK_WORLD) || Mathf.Abs(hit.normal.y) > 0.1f) continue;
+            float far = Physics.SphereCast(hit.point + hit.normal * 0.5f, 0.3f, hit.normal, out RaycastHit end, 40, LayerManager.MASK_WORLD) ? end.distance : 40;
+            if (far > free) { free = far; point = hit.point; normal = hit.normal; }
+        }
+        if (free == 0) throw new Exception("Рядом нет ровной стены");
     }
 
     /// <summary>Точка на полу рядом с заданной.</summary>

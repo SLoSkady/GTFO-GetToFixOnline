@@ -53,7 +53,7 @@ public static class Script
                     Vector3 aim = limb.GetComponent<Collider>().bounds.center;
                     for (int i = 0; i < 4; i++) { Look(aim); yield return null; }
                     float dist = Vector3.Distance(me.FPSCamera.Position, aim);
-                    int pellets = Mathf.Max(1, a.ShotgunBulletCount), rounds = pellets > 1 ? 6 : 1; // дробь летит случайно: сравниваем среднее
+                    int pellets = Mathf.Max(1, a.ShotgunBulletCount), rounds = pellets > 1 ? Mathf.Min(6, gun.GetMaxClip()) : 1; // дробь летит случайно: сравниваем среднее
                     float before = enemy.Damage.Health;
                     int clip = gun.GetCurrentClip(), shots = 0;
                     for (int round = 0; round < rounds; round++)

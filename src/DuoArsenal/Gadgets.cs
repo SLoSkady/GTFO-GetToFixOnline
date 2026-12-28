@@ -9,7 +9,7 @@ using UnityEngine;
 namespace DuoArsenal;
 
 /// <summary>
-/// Наши гаджеты с собственным поведением. Числа лежат в data/gadgets.json, узнаём гаджет по его категории снаряжения:
+/// Наши предметы с собственным поведением. Числа лежат в data/gadgets.json, узнаём предмет по его категории снаряжения:
 /// она одинакова у обоих игроков, поэтому и хост, и клиент понимают, что именно поставил напарник.
 /// </summary>
 public static class Gadgets
@@ -18,7 +18,7 @@ public static class Gadgets
     public sealed class Data
     {
         public uint Id { get; set; }
-        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой.</summary>
+        /// <summary>heal, ammo, sonar: предметы на полу; revive: дефибриллятор; mine: мина с другой начинкой; breach: лом для дверей.</summary>
         public string Kind { get; set; } = "";
         public float Radius { get; set; }
         /// <summary>Раз во сколько секунд предмет работает.</summary>
@@ -30,6 +30,8 @@ public static class Gadgets
         public float Angle { get; set; } = 180;
         public float Hold { get; set; } = 0.5f;
         public uint Spawn { get; set; }
+        /// <summary>Сколько раз двери засчитывается один удар.</summary>
+        public int Hits { get; set; } = 1;
         public string Color { get; set; } = "#FFFFFFFF";
         public string Sound { get; set; } = "";
         public string Take { get; set; } = "";
@@ -51,7 +53,8 @@ public static class Gadgets
         foreach (Data item in JsonSerializer.Deserialize<List<Data>>(File.ReadAllText(file), options)) All[item.Id] = item;
         harmony.PatchAll(typeof(Station));
         harmony.PatchAll(typeof(MineTools));
-        Plugin.Logger.LogInfo($"Гаджеты со своим поведением: {All.Count}");
+        harmony.PatchAll(typeof(Breach));
+        Plugin.Logger.LogInfo($"Предметы со своим поведением: {All.Count}");
     }
 
     /// <summary>Наш ли это гаджет.</summary>

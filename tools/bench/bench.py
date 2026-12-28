@@ -34,9 +34,8 @@ def references(profile: str) -> list[Path]:
     refs += [bepinex / "core" / f"{name}.dll" for name in core]
     refs += [p for p in (bepinex / "interop").glob("*.dll") if p.name.lower() not in SKIP]
     refs += [bepinex / "plugins" / "DuoArsenal-TestBench" / "DuoArsenal.TestBench.dll"]
-    ours = bepinex / "plugins" / "SLoSkady-DuoArsenal" / "DuoArsenal.dll"
-    if ours.is_file():
-        refs.append(ours)
+    mods = ("SLoSkady-DuoArsenal/DuoArsenal.dll", "Dinorush-ExtraToolCustomization/ExtraToolCustomization.dll")
+    refs += [p for p in (bepinex / "plugins" / mod for mod in mods) if p.is_file()]
     return refs
 
 

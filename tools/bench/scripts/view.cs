@@ -14,6 +14,7 @@ public static class Script
     public static IEnumerator Run()
     {
         World.God();
+        if (Bench.Memory.TryGetValue("range", out object known)) World.Place(((Vector3[])known)[0], ((Vector3[])known)[1]); // там светло
         foreach (string arg in Bench.Args)
         {
             yield return World.Equip(World.Gear(arg));
