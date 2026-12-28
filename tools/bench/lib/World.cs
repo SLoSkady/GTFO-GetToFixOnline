@@ -24,22 +24,80 @@ public static class World
     /// </summary>
     public static void God()
     {
-        if (!Bench.Memory.ContainsKey("god"))
+        if (!Bench.Memory.ContainsKey("blocked"))
         {
-            Bench.Memory["god"] = true;
+            Bench.Memory["blocked"] = 0f;
+            var harmony = new Harmony("duoarsenal.bench.god");
+            harmony.UnpatchSelf();
             foreach (var method in typeof(Dam_PlayerDamageBase).GetMethods())
                 if (method.Name == "OnIncomingDamage" && method.DeclaringType == typeof(Dam_PlayerDamageBase))
-                    new Harmony("duoarsenal.bench.god").Patch(method, prefix: new HarmonyMethod(typeof(World), nameof(NoDamage)));
+                    harmony.Patch(method, prefix: new HarmonyMethod(typeof(World), nameof(NoDamage)));
         }
         Me.Damage.Health = Me.Damage.HealthMax;
     }
 
-    private static bool NoDamage(Dam_PlayerDamageBase __instance) => __instance.Owner == null || !__instance.Owner.IsLocallyOwned || __instance.Owner.Owner.IsBot;
+    private static bool NoDamage(Dam_PlayerDamageBase __instance, float __0)
+    {
+        if (__instance.Owner == null || !__instance.Owner.IsLocallyOwned || __instance.Owner.Owner.IsBot) return true;
+        Bench.Memory["blocked"] = (float)Bench.Memory["blocked"] + __0;
+        return false;
+    }
+
+    /// <summary>Сколько урона своему игроку остановил режим бога с прошлого вопроса.</summary>
+    public static float Blocked()
+    {
+        float sum = Bench.Memory.TryGetValue("blocked", out object known) ? (float)known : 0;
+        Bench.Memory["blocked"] = 0f;
+        return sum;
+    }
+
+    /// <summary>Поставленные на уровне турели и мины.</summary>
+    public static List<ItemEquippable> Placed()
+    {
+        var found = new List<ItemEquippable>();
+        foreach (var gun in UnityEngine.Object.FindObjectsOfType<SentryGunInstance>()) if (gun.m_isDeployed) found.Add(gun);
+        foreach (var mine in UnityEngine.Object.FindObjectsOfType<MineDeployerInstance>()) found.Add(mine);
+        return found;
+    }
+
+    /// <summary>Поднять поставленный предмет обратно, как это делает игрок.</summary>
+    public static void Take(ItemEquippable item)
+    {
+        if (item.TryCast<SentryGunInstance>() is { } gun) gun.m_sync.WantItemAction(Me, SyncedItemAction_New.PickUp);
+        else if (item.TryCast<MineDeployerInstance>() is { } mine) mine.WantItemAction(Me, SyncedItemAction_New.PickUp);
+    }
+
+    /// <summary>Бот на уровне, если он есть: заменяет напарника в проверках.</summary>
+    public static PlayerAgent Bot()
+    {
+        foreach (PlayerAgent agent in PlayerManager.PlayerAgentsInLevel) if (agent != null && agent.Owner.IsBot) return agent;
+        return null;
+    }
+
+    /// <summary>
+    /// Снаряжение по номеру блока PlayerOfflineGear. К номеру можно дописать замену деталей, чтобы примерить её без перезапуска:
+    /// 47101:SightPart=20,MagPart=5
+    /// </summary>
+    public static GearIDRange Gear(string id)
+    {
+        string[] split = id.Split(':');
+        if (!GearManager.TryGetGear("OfflineGear_ID_" + split[0], out GearIDRange gear)) throw new Exception("В игре нет снаряжения " + split[0]);
+        if (split.Length == 1) return gear;
+        var copy = new GearIDRange();
+        foreach (eGearComponent part in Enum.GetValues<eGearComponent>())
+            if (part > 0 && (int)part < gear.m_comps.Length) copy.SetCompID(part, gear.GetCompID(part));
+        foreach (string change in split[1].Split(','))
+            copy.SetCompID(Enum.Parse<eGearComponent>(change.Split('=')[0]), uint.Parse(change.Split('=')[1]));
+        copy.PublicGearName = gear.PublicGearName;
+        copy.PlayfabItemInstanceId = gear.PlayfabItemInstanceId;
+        return copy;
+    }
 
     /// <summary>Выдать себе пушку по номеру блока PlayerOfflineGear и взять её в руки.</summary>
-    public static IEnumerator Equip(uint offlineId)
+    public static IEnumerator Equip(uint offlineId) => Equip(Gear(offlineId.ToString()));
+
+    public static IEnumerator Equip(GearIDRange gear)
     {
-        if (!GearManager.TryGetGear("OfflineGear_ID_" + offlineId, out GearIDRange gear)) throw new Exception("В игре нет снаряжения " + offlineId);
         InventorySlot slot = SlotOf(gear);
         Me.Sync.WantsToWieldSlot(slot == InventorySlot.GearMelee ? InventorySlot.GearStandard : InventorySlot.GearMelee, false);
         yield return 0.4f;
@@ -48,12 +106,21 @@ public static class World
         while (Time.realtimeSinceStartup < until)
         {
             BackpackItem item = PlayerBackpackManager.GetLocalItem(slot);
-            if (item != null && item.Instance != null && item.GearIDRange != null && item.GearIDRange.PlayfabItemInstanceId == gear.PlayfabItemInstanceId
+            if (item != null && item.Instance != null && item.GearIDRange != null && item.GearIDRange.GetChecksum() == gear.GetChecksum()
                 && item.Instance.Cast<ItemEquippable>().m_gearSpawnComplete) break;
             yield return null;
         }
         yield return 0.2f;
+        FullAmmo();
         yield return Wield(slot);
+    }
+
+    /// <summary>Полный запас патронов во всех слотах: тесты расходуют его быстрее, чем игрок.</summary>
+    public static void FullAmmo()
+    {
+        var ammo = PlayerBackpackManager.LocalBackpack.AmmoStorage;
+        foreach (var slot in new[] { ammo.StandardAmmo, ammo.SpecialAmmo, ammo.ClassAmmo }) slot.AmmoInPack = slot.AmmoMaxCap;
+        ammo.NeedsSync = true;
     }
 
     public static InventorySlot SlotOf(GearIDRange gear)

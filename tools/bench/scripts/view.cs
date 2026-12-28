@@ -16,19 +16,19 @@ public static class Script
         World.God();
         foreach (string arg in Bench.Args)
         {
-            yield return World.Equip(uint.Parse(arg));
+            yield return World.Equip(World.Gear(arg));
             var me = World.Me;
             ItemEquippable item = World.Item;
             if (item == null) { Bench.Log(arg + ": в руках ничего нет"); continue; }
             var a = item.ArchetypeData;
             Bench.Log($"## {arg} '{item.PublicName}' / '{item.ArchetypeName}', магазин {item.GetCurrentClip()}/{item.GetMaxClip()}"
                 + (a == null ? "" : $", урон {a.Damage}, блок {a.persistentID}, режим {a.FireMode}, перезарядка {item.ReloadTime}"));
-            Util.Shot(arg + "_hip");
+            Util.Shot(arg.Replace(":", "_").Replace(",", "_") + "_hip");
             yield return 0.4f;
             Keys.Hold(InputAction.Aim);
             yield return 1.2f;
             Bench.Log($"  прицел: включён {me.FPItemHolder.ItemAimTrigger}, поле зрения {me.FPSCamera.m_camera.fieldOfView:0.0}, центр прицела на экране {Where(item.SightLookAlign, me)}");
-            Util.Shot(arg + "_aim");
+            Util.Shot(arg.Replace(":", "_").Replace(",", "_") + "_aim");
             yield return 0.4f;
             Keys.Release(InputAction.Aim);
             yield return 0.5f;
@@ -38,7 +38,7 @@ public static class Script
             Keys.Tap(InputAction.Reload);
             float start = Time.realtimeSinceStartup;
             yield return gun.ReloadTime * 0.45f;
-            Util.Shot(arg + "_reload");
+            Util.Shot(arg.Replace(":", "_").Replace(",", "_") + "_reload");
             while (gun.GetCurrentClip() == 0 && Time.realtimeSinceStartup - start < gun.ReloadTime + 3) yield return null;
             Bench.Log($"  перезарядка: {Time.realtimeSinceStartup - start:0.00} с, магазин {gun.GetCurrentClip()}/{gun.GetMaxClip()}");
             yield return 0.3f;

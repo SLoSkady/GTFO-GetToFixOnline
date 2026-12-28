@@ -53,16 +53,29 @@ public static class Script
                     Vector3 aim = limb.GetComponent<Collider>().bounds.center;
                     for (int i = 0; i < 4; i++) { Look(aim); yield return null; }
                     float dist = Vector3.Distance(me.FPSCamera.Position, aim);
+                    int pellets = Mathf.Max(1, a.ShotgunBulletCount), rounds = pellets > 1 ? 6 : 1; // дробь летит случайно: сравниваем среднее
                     float before = enemy.Damage.Health;
-                    int clip = gun.GetCurrentClip();
-                    Keys.Tap(InputAction.Fire, 2);
-                    float until = Time.realtimeSinceStartup + 1.5f + a.SpecialChargetupTime;
-                    while (gun.GetCurrentClip() == clip && Time.realtimeSinceStartup < until) { Look(aim); yield return null; }
-                    yield return 0.35f;
+                    int clip = gun.GetCurrentClip(), shots = 0;
+                    for (int round = 0; round < rounds; round++)
+                    {
+                        int loaded = gun.GetCurrentClip();
+                        Keys.Hold(InputAction.Fire); // держим до первого выстрела: некоторым пушкам нужна раскрутка
+                        float until = Time.realtimeSinceStartup + 1.5f + a.SpecialChargetupTime;
+                        while (gun.GetCurrentClip() == loaded && Time.realtimeSinceStartup < until) { Look(aim); yield return null; }
+                        Keys.Release(InputAction.Fire);
+                        // Очередь из трёх уводит ствол отдачей, поэтому целимся до последней пули
+                        for (until = Time.realtimeSinceStartup + Mathf.Max(0.35f, a.ShotDelay + 0.1f); Time.realtimeSinceStartup < until;) { Look(aim); yield return null; }
+                    }
+                    shots = clip - gun.GetCurrentClip();
                     float lost = before - Mathf.Max(0, enemy.Damage.Health);
-                    int shots = clip - gun.GetCurrentClip();
                     float fall = Mathf.Max(1 - Mathf.Clamp01((dist - a.DamageFalloff.x) / (a.DamageFalloff.y - a.DamageFalloff.x)), 0.1f);
-                    float expected = a.Damage * Mathf.Max(1, a.ShotgunBulletCount) * shots * fall * (part == "Head" ? Mathf.Max(limb.m_weakspotDamageMulti * a.PrecisionDamageMulti, 1) : 1);
+                    float expected = a.Damage * pellets * shots * fall * (part == "Head" ? Mathf.Max(limb.m_weakspotDamageMulti * a.PrecisionDamageMulti, 1) : 1);
+                    if (pellets > 1)
+                    {
+                        Bench.Log($"  {dist,5:0.0} м {part,-5} выстрелов {shots}: в среднем {lost / Mathf.Max(1, shots):0.00} за выстрел, это {100 * lost / expected:0} % от попадания всеми дробинами");
+                        World.Remove(enemy);
+                        continue;
+                    }
                     string verdict = Mathf.Abs(lost - expected) <= expected * 0.03f + 0.02f ? "ok" : "ДРУГОЕ";
                     Bench.Log($"  {dist,5:0.0} м {part,-5} выстрелов {shots}: урон {lost:0.00}, расчёт {expected:0.00} {verdict}");
                     World.Remove(enemy);

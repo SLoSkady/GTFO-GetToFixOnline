@@ -59,4 +59,26 @@ public static class Keys
     {
         if (Map.TryGetValue(__0, out int[] at) && Time.frameCount == at[1]) __result = true;
     }
+
+    // Оси движения (InputAction.MoveVertical и другие): значение держится, пока не поставят 0
+    private static Dictionary<InputAction, float> Axes
+    {
+        get
+        {
+            if (Bench.Memory.TryGetValue("axes", out object known)) return (Dictionary<InputAction, float>)known;
+            var axes = new Dictionary<InputAction, float>();
+            Bench.Memory["axes"] = axes;
+            var harmony = new Harmony("duoarsenal.bench.axes");
+            foreach (string suffix in new[] { "KeyMouse", "KeyMouseGamepad" })
+                harmony.Patch(AccessTools.Method(typeof(InputMapper), "GetAxis" + suffix), postfix: new HarmonyMethod(typeof(Keys), nameof(Moved)));
+            return axes;
+        }
+    }
+
+    public static void Axis(InputAction action, float value) => Axes[action] = value;
+
+    private static void Moved(InputAction __0, ref float __result)
+    {
+        if (Axes.TryGetValue(__0, out float value) && value != 0) __result = value;
+    }
 }
