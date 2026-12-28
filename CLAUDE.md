@@ -25,6 +25,8 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 ## Build and test
 - `py -3 -I tools/build_pack.py [--dev]`: data + plugin + zip, installs into both profiles (`--dev`: only the test one). Then `tools/balance.py`
   (all goals must say ok) and `tools/concepts.py` (rewrites `docs/ru/02-arsenal.md`), `tools/mod_list.py` (table in `04-friend.md`).
+- `py -3 -I tools/friend_pack.py`: one archive for the second player (mod list `.r2z`, our zip, instructions from `tools/friend_readme.txt`)
+  in `.work/release`. Needs one start of the profile `DuoArsenal` with the new version.
 - Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
 - Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
   `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,

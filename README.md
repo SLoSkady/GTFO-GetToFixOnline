@@ -30,7 +30,7 @@ Every player in the lobby needs the same version. Nothing here is published on T
 | `data` | One file per item: numbers, parts, effects, design goals. The pack is built from these files |
 | `src/DuoArsenal` | BepInEx plugin (C#): adds the items to the game data in memory, own behaviour of the gadgets, fix for hits through walls |
 | `pack` | Files for the r2modman package: manifest, icon, readme, changelog |
-| `tools` | Python scripts: build, balance table, test launch of the game, test bench plugin |
+| `tools` | Python scripts: build, balance table, archive for the second player, test launch of the game, test bench plugin |
 | `docs/ru` | Notes in Russian: reports, decisions, checklists, the list for the second player |
 
 Game files, game data dumps and files of other mods are **not** stored here.

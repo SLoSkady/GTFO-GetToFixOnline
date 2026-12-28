@@ -4,18 +4,23 @@
 
 ## Что отправить другу
 
-1. **Файл профиля.** В r2modman выбери профиль `DuoArsenal` → **Settings** → **Export profile** → **As a file**. Получится файл
-   `DuoArsenal_….r2z`. Экспорт кодом (**As a code**) тоже есть, но у него предел 20 МБ, файл надежнее.
-2. **Наш пак.** `SLoSkady-DuoArsenal-<версия>.zip` со страницы
-   [Releases](https://github.com/SLoSkady/GTFO-GetToFixOnline/releases). Экспорт профиля наш пак **не переносит**: его нет на Thunderstore.
+Один архив `GTFO-DuoArsenal-dlya-druga-<версия>.zip`. Внутри три файла:
+
+1. `DuoArsenal.r2z`: список модов в точных версиях, r2modman скачает их сам.
+2. `SLoSkady-DuoArsenal-<версия>.zip`: наш пак. Его нет на Thunderstore, поэтому он идет отдельным файлом.
+3. `Как установить.txt`: те же шаги, что ниже.
+
+Архив собирает команда `py -3 -I tools/friend_pack.py`, готовый лежит в `.work\release`. Выключенных модов и твоих настроек в нем нет:
+все моды и так работают на настройках по умолчанию. Проверено: профиль, собранный из этого архива, после первого запуска
+совпал с твоим файл в файл.
 
 ## Что делает друг
 
-1. r2modman → игра GTFO → окно профилей → **Import / Update** → **From file** → файл `.r2z`.
-2. Появится список модов. Внизу r2modman напишет, что `SLoSkady-DuoArsenal` не найден на Thunderstore: так и должно быть.
-   Поставить галочку **I understand that some of the mods won't be imported** → **Import** → **Import new profile** → название профиля.
-3. Выбрать новый профиль → **Settings** → **Import local mod** → **Select file** → наш zip. Имя, автор и версия заполнятся сами →
-   **Import local mod**.
+1. Распаковать архив. Zip с нашим паком внутри распаковывать **не надо**.
+2. r2modman → игра GTFO → окно профилей → **Import / Update** → **From file** → `DuoArsenal.r2z` → **Import** →
+   **Import new profile** → название профиля → **Create**.
+3. Выбрать новый профиль (**Select**) → **Settings** → **Import local mod** → **Select file** → наш zip.
+   Имя, автор и версия заполнятся сами → **Import local mod**.
 4. Запускать кнопкой **Start modded**. Первый запуск дольше обычного и требует интернета: BepInEx готовит свои файлы. Это один раз.
 
 Запускать игру дважды из-за новых турелей и мин **не нужно**: пак сам отдает их настройки моду ETC. Проверено на профиле,
