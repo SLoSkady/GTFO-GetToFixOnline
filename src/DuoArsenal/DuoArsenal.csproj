@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Собирается скриптом tools/build_pack.py: он передаёт версию из pack/manifest.json и раскладывает пак по профилям -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>DuoArsenal</AssemblyName>
+    <RootNamespace>DuoArsenal</RootNamespace>
+    <Version>0.0.0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <DebugType>embedded</DebugType>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <ProfileDir Condition="'$(ProfileDir)' == ''">$(AppData)\r2modmanPlus-local\GTFO\profiles\DuoArsenal-Dev</ProfileDir>
+    <BepInExDir>$(ProfileDir)\BepInEx</BepInExDir>
+    <InteropDir>$(BepInExDir)\interop</InteropDir>
+    <ModsDir>$(BepInExDir)\plugins</ModsDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="$(BepInExDir)\core\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepInExDir)\core\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(InteropDir)\*.dll" Exclude="$(InteropDir)\netstandard.dll;$(InteropDir)\Newtonsoft.Json.dll" Private="false" />
+    <!-- Моды, на которых держится пак: только ссылки, в сборку их файлы не попадают -->
+    <Reference Include="$(ModsDir)\dakkhuza-MTFO\MTFO.dll" Private="false" />
+    <Reference Include="$(ModsDir)\GTFOModding-GTFO_API\GTFO-API.dll" Private="false" />
+    <Reference Include="$(ModsDir)\Dinorush-ExtraWeaponCustomization\ExtraWeaponCustomization.dll" Private="false" />
+    <Reference Include="$(ModsDir)\Dinorush-ExtraToolCustomization\ExtraToolCustomization.dll" Private="false" />
+    <Reference Include="$(ModsDir)\Frog-GearPartCustomization\GearPartCustomization.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

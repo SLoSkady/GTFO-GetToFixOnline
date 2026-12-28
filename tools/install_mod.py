@@ -17,16 +17,17 @@ from pathlib import Path
 SPECIAL = {"plugins", "patchers", "config", "core", "monomod", "assets", "custom", "gamedata", "bepinex"}
 
 
-def entry(namespace: str, manifest: dict) -> str:
+def entry(namespace: str, manifest: dict, online: bool = True) -> str:
     full = f"{namespace}-{manifest['name']}"
     major, minor, patch = manifest["version_number"].split(".")
     deps = manifest.get("dependencies") or []
     deps_text = "\n" + "\n".join(f"    - {d}" for d in deps) if deps else " []"
+    url = f"https://thunderstore.io/c/gtfo/p/{namespace}/{manifest['name']}/" if online else manifest.get("website_url", "")
     return (
         "- manifestVersion: 1\n"
         f"  name: {full}\n"
         f"  authorName: {namespace}\n"
-        f"  websiteUrl: https://thunderstore.io/c/gtfo/p/{namespace}/{manifest['name']}/\n"
+        f"  websiteUrl: {url}\n"
         f"  displayName: {manifest['name']}\n"
         f"  description: {json.dumps(manifest.get('description', ''), ensure_ascii=False)}\n"
         "  gameVersion: '0'\n"
@@ -43,7 +44,7 @@ def entry(namespace: str, manifest: dict) -> str:
         f"    minor: {int(minor)}\n"
         f"    patch: {int(patch)}\n"
         "  enabled: true\n"
-        "  onlineSource: true\n"
+        f"  onlineSource: {str(online).lower()}\n"
         "  trustedPackage: false\n"
     )
 
@@ -52,6 +53,17 @@ def drop_entry(text: str, full: str) -> str:
     """Remove an older entry of the same mod, so that the list never holds it twice."""
     parts = re.split(r"(?m)^(?=- manifestVersion:)", text)
     return "".join(p for p in parts if not re.search(rf"(?m)^  name: {re.escape(full)}\s*$", p))
+
+
+def register(profile: Path, namespace: str, manifest: dict, online: bool = True) -> None:
+    """Put the mod into mods.yml, the list that r2modman shows. online=False marks a local mod that is not on Thunderstore."""
+    if profile.name.lower() == "default":
+        raise SystemExit("The profile Default belongs to the user: not changed")
+    mods = profile / "mods.yml"
+    text = drop_entry(mods.read_text(encoding="utf-8"), f"{namespace}-{manifest['name']}")
+    if text and not text.endswith("\n"):
+        text += "\n"
+    mods.write_text(text + entry(namespace, manifest, online), encoding="utf-8", newline="\n")
 
 
 def install(profile: Path, namespace: str, package: Path) -> None:
@@ -64,11 +76,7 @@ def install(profile: Path, namespace: str, package: Path) -> None:
     if target.exists():
         shutil.rmtree(target)
     shutil.copytree(package, target)
-    mods = profile / "mods.yml"
-    text = drop_entry(mods.read_text(encoding="utf-8"), full)
-    if text and not text.endswith("\n"):
-        text += "\n"
-    mods.write_text(text + entry(namespace, manifest), encoding="utf-8", newline="\n")
+    register(profile, namespace, manifest)
     print(f"{profile.name}: {full} {manifest['version_number']}")
 
 
@@ -84,4 +92,5 @@ def main() -> None:
         install(profile, namespace, Path(package))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -13,3 +13,6 @@ release/
 *.user
 __pycache__/
 *.pyc
+
+# Written by tools/build_pack.py
+*.g.cs

@@ -1,0 +1,15 @@
+{
+  "name": "DuoArsenal",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/SLoSkady/GTFO-GetToFixOnline",
+  "description": "New guns, melee weapons and gadgets on top of Arsenality, balanced for two players without bots. Every player needs the same version.",
+  "dependencies": [
+    "BepInEx-BepInExPack_GTFO-3.2.4",
+    "GTFOModding-GTFO_API-0.6.1",
+    "dakkhuza-MTFO-4.6.3",
+    "W33B-Arsenality-1.0.7",
+    "Frog-GearPartCustomization-1.3.3",
+    "Dinorush-ExtraWeaponCustomization-4.15.9",
+    "Dinorush-ExtraToolCustomization-1.7.2"
+  ]
+}

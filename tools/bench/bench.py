@@ -45,7 +45,7 @@ def compile_script(script: Path, name: str, profile: str) -> Path:
     build = BENCH / "build"
     build.mkdir(parents=True, exist_ok=True)
     target = build / f"{name}.dll"
-    lines = ["-nologo", "-target:library", "-unsafe", "-optimize+", "-debug:embedded", "-langversion:latest", "-nostdlib",
+    lines = ["-nologo", "-utf8output", "-preferreduilang:en-US", "-target:library", "-unsafe", "-optimize+", "-debug:embedded", "-langversion:latest", "-nostdlib",
              "-nowarn:CS1701,CS1702,CS0436,CS8632", f'-out:"{target}"']
     lines += [f'-r:"{p}"' for p in references(profile)]
     lines += [f'"{script}"'] + [f'"{p}"' for p in sorted((HERE / "lib").glob("*.cs"))]

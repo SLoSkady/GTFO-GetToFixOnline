@@ -4,8 +4,9 @@ Usage:
     py -3 -I tools/run_game.py <profile name> [--until REGEX] [--max SECONDS] [--after SECONDS] [-- game args]
     py -3 -I tools/run_game.py DuoArsenal-Dev --bench     (stays open for tools/bench/bench.py, up to 3 hours)
 
-While the game runs, test settings are used (window, no sound, 60 fps). The user's settings file is saved before the
-start and put back after the exit, also when the script fails. Only the game process started here is ever closed.
+While the game runs, test settings are used (window, no sound, 60 fps). The user's settings and favourite loadout files
+are saved before the start and put back after the exit, also when the script fails. Only the game process started here
+is ever closed.
 """
 import argparse
 import ctypes
@@ -23,7 +24,8 @@ GAME = Path(r"E:\SteamLibrary\steamapps\common\GTFO")
 PROFILES = Path(os.environ["APPDATA"]) / "r2modmanPlus-local" / "GTFO" / "profiles"
 SAVES = Path(os.environ["USERPROFILE"]) / "AppData" / "LocalLow" / "10 Chambers Collective" / "GTFO"
 SETTINGS = SAVES / "GTFO_Settings.txt"
-SAVED = ROOT / ".work" / "state" / "GTFO_Settings.user.txt"
+STATE = ROOT / ".work" / "state"
+KEEP = ("GTFO_Settings.txt", "GTFO_Favorites.txt", "GTFO_BotFavorites.txt")  # the game rewrites these during tests
 MENU = r"CHANGE STATE FROM ?:? ?\w+ TO ?:? ?NoLobby"
 
 
@@ -32,11 +34,16 @@ def game_running() -> bool:
     return "GTFO.exe" in out.stdout
 
 
+def saved(name: str) -> Path:
+    return STATE / name.replace(".txt", ".user.txt")
+
+
 def test_settings_on() -> None:
-    SAVED.parent.mkdir(parents=True, exist_ok=True)
-    if not SAVED.exists():  # a copy left by a broken run is the user's original: never overwrite it
-        shutil.copy2(SETTINGS, SAVED)
-    data = json.loads(SAVED.read_text(encoding="utf-8-sig"))
+    STATE.mkdir(parents=True, exist_ok=True)
+    for name in KEEP:  # a copy left by a broken run is the user's original: never overwrite it
+        if (SAVES / name).exists() and not saved(name).exists():
+            shutil.copy2(SAVES / name, saved(name))
+    data = json.loads(saved(SETTINGS.name).read_text(encoding="utf-8-sig"))
 
     def put(node, name, value):
         if isinstance(node, dict):
@@ -57,9 +64,10 @@ def test_settings_on() -> None:
 
 
 def test_settings_off() -> None:
-    if SAVED.exists():
-        shutil.copy2(SAVED, SETTINGS)
-        SAVED.unlink()
+    for name in KEEP:
+        if saved(name).exists():
+            shutil.copy2(saved(name), SAVES / name)
+            saved(name).unlink()
 
 
 def close(process: subprocess.Popen) -> str:

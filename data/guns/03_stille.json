@@ -1,0 +1,27 @@
+{
+  "id": 47103,
+  "name": "Drekker Stille 9",
+  "hud": "Бесшумный карабин",
+  "description": "Тяжёлая дозвуковая пуля в глушителе. Спящие в соседней комнате не слышат выстрела, но в упор звук всё ещё будит.",
+  "slot": "standard",
+  "role": "Стелс: головы спящих и скаутов",
+  "price": "Мало патронов, урон падает после 14 м, слаб против гигантов",
+  "archetype": {
+    "parent": 1,
+    "set": {
+      "Damage": 8.1, "PrecisionDamageMulti": 0.9, "StaggerDamageMulti": 1.25, "DamageFalloff": [14, 50],
+      "DefaultClipSize": 10, "DefaultReloadTime": 2.1, "CostOfBullet": 6.6, "ShotDelay": 0.2,
+      "HipFireSpread": 1.5, "AimSpread": 0.0, "AimTransitionTime": 0.25, "RecoilDataID": 12
+    }
+  },
+  "category": { "parent": 1 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 40, "MuzzleFlash": 1, "ShellCasing": 5,
+    "Pattern": 9, "Palette": 8, "DecalA": 10, "DecalB": 10,
+    "FrontPart": 24, "ReceiverPart": 9, "StockPart": 3, "SightPart": 21, "MagPart": 20, "FlashlightPart": 5
+  },
+  "ewc": [
+    { "Name": "Silence", "FakeAlertRadius": 8, "AlertRadius": 5, "AlertAmount": 0.34, "WakeupRadius": 2.5, "CrossDoorMode": "None" }
+  ],
+  "compare": { "vanilla": [41], "arsenality": [1009] }
+}

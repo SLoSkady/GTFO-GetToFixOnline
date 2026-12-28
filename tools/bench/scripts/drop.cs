@@ -27,7 +27,7 @@ public static class Script
             else if (GameStateManager.CurrentStateName == eGameStateName.Generating && LG_Factory.Current != null && !LG_Factory.BuildDone && frame % 2 == 0)
             {
                 var watch = Stopwatch.StartNew();
-                while (watch.ElapsedMilliseconds < 100 && !LG_Factory.BuildDone) LG_Factory.Current.Update();
+                while (watch.ElapsedMilliseconds < 300 && !LG_Factory.BuildDone) LG_Factory.Current.Update();
             }
             else if (GameStateManager.CurrentStateName is eGameStateName.ReadyToStopElevatorRide or eGameStateName.StopElevatorRide && frame % 30 == 0)
                 ElevatorRide.SkipPreReleaseSequence();
