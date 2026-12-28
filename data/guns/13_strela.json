@@ -1,0 +1,30 @@
+{
+  "id": 47113,
+  "name": "Kovac Strela",
+  "hud": "Арбалет",
+  "description": "Стальной болт летит по дуге и не будит комнату. Один выстрел, одна перезарядка: промах стоит двух секунд.",
+  "slot": "special",
+  "role": "Бесшумный тяжелый выстрел: скаут падает от одного попадания в тело",
+  "price": "Один болт в магазине, болт летит заметно медленнее пули, шестнадцать выстрелов на весь запас",
+  "archetype": {
+    "parent": 29,
+    "set": {
+      "Damage": 43.5, "PrecisionDamageMulti": 1.0, "DamageFalloff": [40, 90], "StaggerDamageMulti": 1.0,
+      "DefaultClipSize": 1, "DefaultReloadTime": 1.9, "CostOfBullet": 14.5, "ShotDelay": 0.2,
+      "HipFireSpread": 2.0, "EquipTransitionTime": 0.6, "AimTransitionTime": 0.3, "RecoilDataID": 12
+    }
+  },
+  "category": { "parent": 34 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 40, "MuzzleFlash": 26, "ShellCasing": 5,
+    "Pattern": 9, "Palette": 3, "DecalA": 33, "DecalB": 33,
+    "FrontPart": 40, "ReceiverPart": 10, "StockPart": 1, "SightPart": 21, "FlashlightPart": 3
+  },
+  "ewc": [
+    { "Name": "Silence", "FakeAlertRadius": 6, "AlertRadius": 4, "AlertAmount": 0.25, "WakeupRadius": 2.0, "CrossDoorMode": "None" },
+    { "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 85, "Gravity": 0.8, "HitSize": 0.05, "ModelScale": 0.35,
+      "TrailColor": "#8FD8FFFF", "GlowColor": "#8FD8FFFF", "GlowIntensity": 0.4, "GlowRange": 1.0, "DamageFriendly": true, "Lifetime": 6 }
+  ],
+  "goals": [["Скаут", "body", 40, 1], ["Б. страйкер", "body", 40, 3], ["Б. страйкер", "head", 40, 2], ["Б. шутер", "head", 40, 2]],
+  "compare": { "vanilla": [14, 63], "arsenality": [1012, 1014] }
+}

@@ -1,0 +1,26 @@
+{
+  "id": 47101,
+  "name": "Accrat Kukri",
+  "hud": "Буллпап ПДВ",
+  "description": "Легкая бронебойная пуля проходит через двух врагов подряд. Вблизи режет волну, дальше двадцати метров почти бесполезна.",
+  "slot": "standard",
+  "role": "Против страйкеров в волнах: магазин 50, пуля пробивает две цели",
+  "price": "Урон быстро падает после 6 м, долгая перезарядка",
+  "archetype": {
+    "parent": 77,
+    "set": {
+      "Damage": 2.6, "PrecisionDamageMulti": 0.89, "DamageFalloff": [6, 26],
+      "DefaultClipSize": 50, "DefaultReloadTime": 2.6, "CostOfBullet": 1.6, "ShotDelay": 0.066,
+      "PiercingBullets": true, "PiercingDamageCountLimit": 2,
+      "HipFireSpread": 1.8, "EquipTransitionTime": 0.4, "AimTransitionTime": 0.25, "RecoilDataID": 48
+    }
+  },
+  "category": { "parent": 17 },
+  "parts": {
+    "FireMode": 2, "BaseItem": 108, "ItemFPSSettings": 22, "AudioSetting": 38, "MuzzleFlash": 2, "ShellCasing": 1,
+    "Pattern": 12, "Palette": 9, "DecalA": 22, "DecalB": 22,
+    "FrontPart": 46, "ReceiverPart": 20, "StockPart": 17, "SightPart": 23, "MagPart": 17, "FlashlightPart": 5
+  },
+  "goals": [["Страйкер", "body", 5, 8], ["Страйкер", "head", 5, 3], ["Шутер", "body", 5, 12], ["Шутер", "head", 5, 3], ["Скаут", "head", 5, 7]],
+  "compare": { "vanilla": [60, 4], "arsenality": [1055, 1010] }
+}

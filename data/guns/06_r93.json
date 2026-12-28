@@ -1,0 +1,28 @@
+{
+  "id": 47106,
+  "name": "Shelling R93",
+  "hud": "Автопистолет",
+  "description": "Стреляет по три. Если четыре секунды не стрелять, магазин понемногу пополняется сам, даже за спиной.",
+  "slot": "standard",
+  "role": "Экономия патронов: магазин сам восстанавливается, пока не стреляешь",
+  "price": "Самый маленький запас патронов среди автоматических, падает урон после 10 м",
+  "blocks": { "Recoil": { "parent": 18, "set": { "power": { "Min": 0.21, "Max": 0.31 } } } },
+  "archetype": {
+    "parent": 42,
+    "set": {
+      "Damage": 3.5, "PrecisionDamageMulti": 0.9, "DamageFalloff": [10, 47],
+      "DefaultClipSize": 21, "DefaultReloadTime": 1.35, "CostOfBullet": 2.9, "ShotDelay": 0.055,
+      "BurstShotCount": 3, "BurstDelay": 0.24,
+      "HipFireSpread": 1.4, "RecoilDataID": 47106
+    }
+  },
+  "category": { "parent": 8 },
+  "parts": {
+    "FireMode": 1, "BaseItem": 108, "ItemFPSSettings": 8, "AudioSetting": 1, "MuzzleFlash": 1, "ShellCasing": 1,
+    "Pattern": 16, "Palette": 14, "DecalA": 27, "DecalB": 27,
+    "FrontPart": 49, "ReceiverPart": 21, "StockPart": 18, "MagPart": 5, "FlashlightPart": 3
+  },
+  "ewc": [{ "Name": "AmmoRegen", "ClipRegen": 0.3, "OverflowToReserve": false, "PullFromReserve": false, "ResetWhileFull": true, "DelayAfterTrigger": 4, "Trigger": "Fire" }],
+  "goals": [["Страйкер", "body", 5, 6], ["Страйкер", "head", 5, 3], ["Шутер", "body", 5, 9], ["Шутер", "head", 5, 2], ["Скаут", "head", 5, 5]],
+  "compare": { "vanilla": [67, 3], "arsenality": [1052, 1011] }
+}

@@ -1,0 +1,27 @@
+{
+  "id": 47102,
+  "name": "Raptus Wirbel 45",
+  "hud": "Скорострельный ПП",
+  "description": "Почти тридцать выстрелов в секунду. Магазин кончается меньше чем за секунду, поэтому бей короткими очередями в упор.",
+  "slot": "standard",
+  "role": "Самый высокий темп огня: мгновенный урон в упор",
+  "price": "Магазин на 25, сильный увод ствола, слаб дальше 10 м",
+  "blocks": { "Recoil": { "parent": 43, "set": { "power": { "Min": 0.35, "Max": 0.47 }, "horizontalScale": { "Min": -0.9, "Max": 0.9 }, "verticalScale": { "Min": 0.5, "Max": 0.8 } } } },
+  "archetype": {
+    "parent": 69,
+    "set": {
+      "Damage": 2.3, "PrecisionDamageMulti": 0.8, "DamageFalloff": [5, 20],
+      "DefaultClipSize": 25, "DefaultReloadTime": 1.25, "CostOfBullet": 1.4, "ShotDelay": 0.036,
+      "HipFireSpread": 2.2, "EquipTransitionTime": 0.3, "AimTransitionTime": 0.2, "RecoilDataID": 47102
+    }
+  },
+  "category": { "parent": 25 },
+  "parts": {
+    "FireMode": 2, "BaseItem": 108, "ItemFPSSettings": 2, "AudioSetting": 45, "MuzzleFlash": 1, "ShellCasing": 2,
+    "Pattern": 11, "Palette": 7, "DecalA": 28, "DecalB": 28,
+    "FrontPart": 23, "ReceiverPart": 2, "StockPart": 9, "SightPart": 10, "MagPart": 5, "FlashlightPart": 6
+  },
+  "ewc": [{ "Name": "EnforceFireRate" }],
+  "goals": [["Страйкер", "body", 5, 9], ["Страйкер", "head", 5, 4], ["Шутер", "body", 5, 14], ["Б. страйкер", "body", 5, 54]],
+  "compare": { "vanilla": [29, 34], "arsenality": [1016, 1003] }
+}

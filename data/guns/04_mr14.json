@@ -1,0 +1,26 @@
+{
+  "id": 47104,
+  "name": "Hanaway MR14",
+  "hud": "Марксманская винтовка",
+  "description": "Точная самозарядная винтовка под мощный патрон. Скаут падает от одного попадания в голову, часть урона проходит через броню.",
+  "slot": "standard",
+  "role": "Шутеры и скауты на дистанции: скаут с одного попадания в голову",
+  "price": "Десять патронов, маленький запас, сильная отдача, долгая перезарядка",
+  "archetype": {
+    "parent": 25,
+    "set": {
+      "Damage": 10.4, "PrecisionDamageMulti": 1.4, "DamageFalloff": [40, 90],
+      "DefaultClipSize": 10, "DefaultReloadTime": 2.9, "CostOfBullet": 9.6, "ShotDelay": 0.36,
+      "HipFireSpread": 3.5, "EquipTransitionTime": 0.7, "AimTransitionTime": 0.3, "RecoilDataID": 7
+    }
+  },
+  "category": { "parent": 4 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 108, "ItemFPSSettings": 4, "AudioSetting": 34, "MuzzleFlash": 34, "ShellCasing": 3,
+    "Pattern": 14, "Palette": 13, "DecalA": 18, "DecalB": 18,
+    "FrontPart": 19, "ReceiverPart": 8, "StockPart": 2, "SightPart": 4, "MagPart": 20, "FlashlightPart": 3
+  },
+  "ewc": [{ "Name": "ArmorPierce", "Pierce": 0.3, "Type": "OverPierce" }],
+  "goals": [["Скаут", "head", 40, 1], ["Страйкер", "body", 40, 2], ["Шутер", "body", 40, 3], ["Б. шутер", "head", 40, 6]],
+  "compare": { "vanilla": [5, 41], "arsenality": [1023, 1027] }
+}

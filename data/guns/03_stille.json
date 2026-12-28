@@ -2,15 +2,15 @@
   "id": 47103,
   "name": "Drekker Stille 9",
   "hud": "Бесшумный карабин",
-  "description": "Тяжёлая дозвуковая пуля в глушителе. Спящие в соседней комнате не слышат выстрела, но в упор звук всё ещё будит.",
+  "description": "Тяжелая дозвуковая пуля в глушителе. Спящие не слышат выстрела, если не стоять к ним вплотную, но несколько выстрелов рядом их растревожат.",
   "slot": "standard",
   "role": "Стелс: головы спящих и скаутов",
-  "price": "Мало патронов, урон падает после 14 м, слаб против гигантов",
+  "price": "Мало патронов, слаб против гигантов и в волнах",
   "archetype": {
     "parent": 1,
     "set": {
-      "Damage": 8.1, "PrecisionDamageMulti": 0.9, "StaggerDamageMulti": 1.25, "DamageFalloff": [14, 50],
-      "DefaultClipSize": 10, "DefaultReloadTime": 2.1, "CostOfBullet": 6.6, "ShotDelay": 0.2,
+      "Damage": 8.1, "PrecisionDamageMulti": 0.95, "StaggerDamageMulti": 1.25, "DamageFalloff": [17, 55],
+      "DefaultClipSize": 10, "DefaultReloadTime": 2.1, "CostOfBullet": 6.8, "ShotDelay": 0.22,
       "HipFireSpread": 1.5, "AimSpread": 0.0, "AimTransitionTime": 0.25, "RecoilDataID": 12
     }
   },
@@ -23,5 +23,6 @@
   "ewc": [
     { "Name": "Silence", "FakeAlertRadius": 8, "AlertRadius": 5, "AlertAmount": 0.34, "WakeupRadius": 2.5, "CrossDoorMode": "None" }
   ],
+  "goals": [["Страйкер", "head", 20, 1], ["Страйкер", "body", 5, 3], ["Шутер", "head", 20, 1], ["Скаут", "head", 15, 2], ["Чарджер", "body", 5, 4]],
   "compare": { "vanilla": [41], "arsenality": [1009] }
 }

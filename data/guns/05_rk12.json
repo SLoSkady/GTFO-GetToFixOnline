@@ -1,0 +1,26 @@
+{
+  "id": 47105,
+  "name": "Malatack RK-12",
+  "hud": "Винтовка-разведчик",
+  "description": "Пули с маячком: враг, в которого попали, несколько секунд виден напарнику через стены и темноту.",
+  "slot": "standard",
+  "role": "Разведка боем: попадание отмечает врага для обоих игроков",
+  "price": "Темп ниже, чем у других автоматических винтовок, заметная отдача",
+  "archetype": {
+    "parent": 67,
+    "set": {
+      "Damage": 3.45, "PrecisionDamageMulti": 0.9, "DamageFalloff": [14, 70],
+      "DefaultClipSize": 30, "DefaultReloadTime": 2.2, "CostOfBullet": 2.45, "ShotDelay": 0.1,
+      "HipFireSpread": 2.4, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.35, "RecoilDataID": 42
+    }
+  },
+  "category": { "parent": 1 },
+  "parts": {
+    "FireMode": 2, "BaseItem": 108, "ItemFPSSettings": 1, "AudioSetting": 3, "MuzzleFlash": 3, "ShellCasing": 3,
+    "Pattern": 17, "Palette": 6, "DecalA": 12, "DecalB": 12,
+    "FrontPart": 17, "ReceiverPart": 9, "StockPart": 8, "SightPart": 13, "MagPart": 18, "FlashlightPart": 4
+  },
+  "ewc": [{ "Name": "BioPing", "CooldownPerTarget": 4, "Trigger": "Hit" }],
+  "goals": [["Страйкер", "body", 14, 6], ["Страйкер", "head", 20, 3], ["Шутер", "body", 14, 9], ["Шутер", "head", 14, 2], ["Скаут", "head", 14, 5]],
+  "compare": { "vanilla": [12, 30], "arsenality": [1029, 1000] }
+}

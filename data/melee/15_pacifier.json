@@ -1,0 +1,23 @@
+{
+  "id": 47115,
+  "name": "Kovac Pacifier",
+  "hud": "Пенная дубинка",
+  "description": "Удар с замахом впрыскивает пену: мелкий враг застывает сразу, крупный после нескольких попаданий. Добивает напарник.",
+  "slot": "melee",
+  "role": "Останавливать врагов для напарника, тихо обездвиживать спящих",
+  "price": "Урон почти вдвое ниже биты, один на один убивает долго",
+  "meleeArchetype": {
+    "parent": 4,
+    "set": {
+      "ChargedAttackDamage": 7.0, "LightAttackDamage": 2.0, "LightStaggerMulti": 4.0, "ChargedStaggerMulti": 8.0,
+      "LightEnvironmentMulti": 2.0, "ChargedEnvironmentMulti": 2.0
+    }
+  },
+  "category": { "parent": 29 },
+  "parts": {
+    "BaseItem": 163, "ItemFPSSettings": 41, "Pattern": 9, "Palette": 12, "DecalA": 27, "DecalB": 27,
+    "MeleeHeadPart": 8, "MeleeHandlePart": 16, "MeleePommelPart": 12
+  },
+  "ewc": [{ "Name": "Foam", "Amount": 5.5, "Trigger": "ChargeLanded" }],
+  "compare": { "vanilla": [55, 69], "arsenality": [] }
+}

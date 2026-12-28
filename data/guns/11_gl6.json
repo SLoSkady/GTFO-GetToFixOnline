@@ -1,0 +1,32 @@
+{
+  "id": 47111,
+  "name": "Krieger GL6",
+  "hud": "Гранатомет",
+  "description": "Барабан на шесть гранат. Граната летит по дуге и рвется при ударе. Взрыв не разбирает своих: держись дальше и предупреди напарника.",
+  "slot": "special",
+  "role": "Взрыв по толпе: убивает плотную группу страйкеров",
+  "price": "Ранит стрелка и напарника, шесть гранат, перезарядка пять секунд, будит всю зону",
+  "archetype": {
+    "parent": 37,
+    "set": {
+      "Damage": 2.0, "PrecisionDamageMulti": 0.5, "DamageFalloff": [80, 100], "StaggerDamageMulti": 2.0,
+      "DefaultClipSize": 6, "DefaultReloadTime": 4.8, "CostOfBullet": 21.0, "ShotDelay": 0.55,
+      "HipFireSpread": 1.0, "EquipTransitionTime": 0.7, "AimTransitionTime": 0.35, "RecoilDataID": 50
+    }
+  },
+  "category": { "parent": 6 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 46, "AudioSetting": 28, "MuzzleFlash": 28, "ShellCasing": 4,
+    "Pattern": 15, "Palette": 12, "DecalA": 30, "DecalB": 30,
+    "FrontPart": 47, "ReceiverPart": 12, "StockPart": 9, "SightPart": 42, "MagPart": 4, "FlashlightPart": 2
+  },
+  "ewc": [
+    { "Name": "Projectile", "ProjectileType": "NotTargetingSmallFast", "MinSpeed": 34, "Gravity": 1.1, "HitSize": 0.12, "HitSizeWorld": 0.05, "ModelScale": 0.8,
+      "TrailColor": "#FF7A2AFF", "GlowColor": "#FF7A2AFF", "GlowIntensity": 1.0, "GlowRange": 2.0, "DamageFriendly": true, "Lifetime": 8 },
+    { "Name": "Explosive", "MaxDamage": 32, "MinDamage": 6, "InnerRadius": 1.8, "Radius": 5.5, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 1.5,
+      "FriendlyDamageMulti": 1.0, "DamageFriendly": true, "DamageOwner": true, "EnableMineFX": true, "GlowColor": "#FF5A1EFF",
+      "ScreenShakeIntensity": 2, "ScreenShakeDuration": 0.35, "ScreenShakeInnerRadius": 3, "ScreenShakeRadius": 12 }
+  ],
+  "goals": [["Страйкер", "body", 20, 1], ["Чарджер", "body", 20, 1], ["Б. страйкер", "body", 20, 4]],
+  "compare": { "vanilla": [44], "arsenality": [1021] }
+}

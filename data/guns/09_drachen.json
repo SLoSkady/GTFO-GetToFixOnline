@@ -1,0 +1,30 @@
+{
+  "id": 47109,
+  "name": "Drekker Drachen 23",
+  "hud": "Драконье дыхание",
+  "description": "Помповый дробовик с зажигательной дробью. Широкий сноп поджигает всех перед тобой, огонь дожигает раненых еще три секунды.",
+  "slot": "special",
+  "role": "Поджигает толпу: огонь добивает раненых без новых выстрелов",
+  "price": "Четыре патрона в магазине, медленная помпа, огромный разлет дроби, задевает напарника",
+  "archetype": {
+    "parent": 33,
+    "set": {
+      "Damage": 1.3, "PrecisionDamageMulti": 0.7, "DamageFalloff": [5, 16], "StaggerDamageMulti": 1.5,
+      "DefaultClipSize": 4, "DefaultReloadTime": 2.6, "CostOfBullet": 11.0, "ShotDelay": 1.05,
+      "ShotgunBulletCount": 16, "ShotgunConeSize": 4, "ShotgunBulletSpread": 4,
+      "HipFireSpread": 1.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.35, "RecoilDataID": 50
+    }
+  },
+  "category": { "parent": 37 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 110, "ItemFPSSettings": 6, "AudioSetting": 46, "MuzzleFlash": 4, "ShellCasing": 4,
+    "Pattern": 19, "Palette": 4, "DecalA": 24, "DecalB": 24,
+    "FrontPart": 33, "ReceiverPart": 12, "StockPart": 13, "SightPart": 40, "FlashlightPart": 5
+  },
+  "ewc": [
+    { "Name": "DamageOverTime", "TotalDamage": 1.5, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.15, "FriendlyDamageMulti": 0.5, "Duration": 3, "TickRate": 3,
+      "GlowColor": "#FF5A1EFF", "GlowIntensity": 1.5, "GlowRange": 2.5, "Trigger": "Hit" }
+  ],
+  "goals": [["Страйкер", "body", 4, 1], ["Чарджер", "body", 3, 1], ["Б. страйкер", "body", 3, 4]],
+  "compare": { "vanilla": [13, 44], "arsenality": [1048, 1018] }
+}

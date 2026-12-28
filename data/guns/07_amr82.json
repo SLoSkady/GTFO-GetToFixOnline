@@ -1,0 +1,28 @@
+{
+  "id": 47107,
+  "name": "Köning AMR 82",
+  "hud": "Крупнокалиберная винтовка",
+  "description": "Пуля калибра .50 проходит через строй и пробивает броню. Гигант умирает от одного попадания в голову. Пять патронов, и каждый на счету.",
+  "slot": "special",
+  "role": "Гиганты, мамки и танки: пробивает четверых в ряд и часть брони",
+  "price": "Пятнадцать выстрелов на весь запас, очень сильная отдача, долго достается и перезаряжается",
+  "blocks": { "Recoil": { "parent": 9, "set": { "power": { "Min": 6.5, "Max": 8.0 } } } },
+  "archetype": {
+    "parent": 29,
+    "set": {
+      "Damage": 62.5, "PrecisionDamageMulti": 1.35, "DamageFalloff": [60, 120], "StaggerDamageMulti": 1.5,
+      "DefaultClipSize": 5, "DefaultReloadTime": 4.2, "CostOfBullet": 22.0, "ShotDelay": 1.1,
+      "PiercingBullets": true, "PiercingDamageCountLimit": 4,
+      "HipFireSpread": 9.0, "EquipTransitionTime": 1.1, "AimTransitionTime": 0.55, "RecoilDataID": 47107
+    }
+  },
+  "category": { "parent": 5 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 5, "AudioSetting": 36, "MuzzleFlash": 36, "ShellCasing": 5,
+    "Pattern": 18, "Palette": 10, "DecalA": 15, "DecalB": 15,
+    "FrontPart": 13, "ReceiverPart": 10, "StockPart": 2, "SightPart": 19, "MagPart": 12, "FlashlightPart": 4
+  },
+  "ewc": [{ "Name": "ArmorPierce", "Pierce": 0.3, "Type": "OverPierce" }],
+  "goals": [["Б. страйкер", "head", 40, 1], ["Б. страйкер", "body", 40, 2], ["Б. шутер", "head", 40, 1], ["Скаут", "body", 40, 1], ["Паунсер", "body", 40, 4]],
+  "compare": { "vanilla": [14, 42], "arsenality": [1040, 1012] }
+}

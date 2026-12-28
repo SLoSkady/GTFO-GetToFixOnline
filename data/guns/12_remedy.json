@@ -1,0 +1,31 @@
+{
+  "id": 47112,
+  "name": "RAD Labs Remedy M1",
+  "hud": "Медицинская винтовка",
+  "description": "Дротик лечит напарника на расстоянии. Врага тот же препарат травит несколько секунд. Прямого урона почти нет.",
+  "slot": "special",
+  "role": "Медик для дуэта: дротик лечит напарника издалека, врага травит",
+  "price": "Почти нет мгновенного урона, пять дротиков, спецслот без настоящей пушки",
+  "archetype": {
+    "parent": 29,
+    "set": {
+      "Damage": 0.2, "PrecisionDamageMulti": 1.0, "DamageFalloff": [60, 100], "StaggerDamageMulti": 1.0,
+      "DefaultClipSize": 5, "DefaultReloadTime": 2.6, "CostOfBullet": 13.0, "ShotDelay": 0.7,
+      "HipFireSpread": 2.0, "EquipTransitionTime": 0.5, "AimTransitionTime": 0.3, "RecoilDataID": 12
+    }
+  },
+  "category": { "parent": 34 },
+  "parts": {
+    "FireMode": 0, "BaseItem": 109, "ItemFPSSettings": 47, "AudioSetting": 40, "MuzzleFlash": 26, "ShellCasing": 1,
+    "Pattern": 7, "Palette": 2, "DecalA": 26, "DecalB": 26,
+    "FrontPart": 15, "ReceiverPart": 1, "StockPart": 9, "SightPart": 19, "MagPart": 13, "FlashlightPart": 2
+  },
+  "ewc": [
+    { "Name": "HealthMod", "HealthChangeRel": 0.08, "ApplyToTarget": true, "Trigger": "HitPlayer" },
+    { "Name": "DamageOverTime", "TotalDamage": 21.6, "PrecisionDamageMulti": 0, "StaggerDamageMulti": 0.3, "FriendlyDamageMulti": 0, "Duration": 6, "TickRate": 2,
+      "GlowColor": "#5AFF7AFF", "GlowIntensity": 1.0, "GlowRange": 2.0, "Trigger": "HitEnemy" },
+    { "Name": "ThickBullet", "HitSizeFriendly": 0.25 }
+  ],
+  "goals": [["Страйкер", "body", 20, 1], ["Скаут", "body", 20, 2]],
+  "compare": { "vanilla": [62], "arsenality": [1014] }
+}

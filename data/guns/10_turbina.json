@@ -1,0 +1,30 @@
+{
+  "id": 47110,
+  "name": "TechMan Turbina IX",
+  "hud": "Пулемет с раскруткой",
+  "description": "Чем дольше держишь огонь, тем выше темп: полная раскрутка за две секунды. Пока стреляешь, идти получается только шагом.",
+  "slot": "special",
+  "role": "Поток огня по волне: темп растет, пока не отпускаешь спуск",
+  "price": "Медленный старт, при стрельбе ходишь почти вдвое медленнее, перезарядка пять секунд",
+  "archetype": {
+    "parent": 59,
+    "set": {
+      "Damage": 2.6, "PrecisionDamageMulti": 0.8, "DamageFalloff": [12, 60], "StaggerDamageMulti": 1.0,
+      "DefaultClipSize": 150, "DefaultReloadTime": 5.0, "CostOfBullet": 1.0, "ShotDelay": 0.16, "SpecialChargetupTime": 0.2,
+      "HipFireSpread": 3.5, "EquipTransitionTime": 0.9, "AimTransitionTime": 0.5, "RecoilDataID": 34
+    }
+  },
+  "category": { "parent": 19 },
+  "parts": {
+    "FireMode": 2, "BaseItem": 109, "ItemFPSSettings": 3, "AudioSetting": 39, "MuzzleFlash": 33, "ShellCasing": 3,
+    "Pattern": 10, "Palette": 11, "DecalA": 13, "DecalB": 14,
+    "FrontPart": 18, "ReceiverPart": 11, "StockPart": 1, "SightPart": 5, "MagPart": 7, "FlashlightPart": 6
+  },
+  "ewc": [
+    { "Name": "Accelerate", "EndShotDelay": 0.055, "AccelTime": 2.2, "DecelTime": 0.8, "DecelDelay": 0.25 },
+    { "Name": "SpeedMod", "Mod": 0.6, "Duration": 0.3, "StackType": "Override", "Trigger": "Fire" },
+    { "Name": "EnforceFireRate" }
+  ],
+  "goals": [["Страйкер", "body", 5, 8], ["Шутер", "body", 5, 12], ["Б. страйкер", "body", 5, 48]],
+  "compare": { "vanilla": [38, 16], "arsenality": [1008, 1034] }
+}

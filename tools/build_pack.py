@@ -53,11 +53,11 @@ def transform(item_id: int, name: str, parts: dict) -> dict:
     }
 
 
-def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, list]]:
+def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, list], list]:
     blocks: dict[str, list] = {}
     ewc: dict[str, list] = {"guns": [], "melee": []}
     etc: dict[str, list] = {"mine": [], "sentry": []}
-    transforms = []
+    transforms, own = [], []
     vanilla: dict[str, dict[int, dict]] = {}
     seen: dict[tuple[str, int], str] = {}
 
@@ -80,9 +80,13 @@ def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, lis
         unknown = set(parts) - set(COMP)
         if unknown:
             raise SystemExit(f"{where}: unknown parts {unknown}")
+        mag = by_id(VANILLA, "GearMagPart").get(parts.get("MagPart"), {})
+        if mag.get("ClipSizeMultiplier", 1) != 1 or mag.get("ReloadTimeMultiplier", 1) != 1:
+            raise SystemExit(f"{where}: magazine {parts['MagPart']} multiplies the clip and the reload time, the numbers of the file would be wrong")
         category = item.get("category", {})
         change = dict(category.get("set", {}))
         change["PublicName"] = item["name"]
+        change["BaseItem"] = parts["BaseItem"]  # decides which ammo the gun eats: with a foreign value it empties another slot
         for kind, spec in item.get("blocks", {}).items():  # extra blocks: recoil, melee animations, ...
             add(kind, spec.get("id", item_id), spec, where, name=tag)
         if "archetype" in item:
@@ -96,6 +100,8 @@ def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, lis
         if "meleeArchetype" in item:
             add("MeleeArchetype", item_id, item["meleeArchetype"], where, name=tag, PublicName=item["hud"], Description=item.get("description", ""))
             change["MeleeArchetype"] = item_id
+        if "archetype" not in item and "meleeArchetype" not in item:  # tools without an archetype show the texts of their category
+            change.update(PublicName=item["hud"], Description=item["description"])
         add("GearCategory", item_id, {"parent": category["parent"], "set": change}, where, name=tag)
         parts["Category"] = item_id
         gear = {"parent": item.get("gearParent", 5)}
@@ -109,7 +115,9 @@ def make_blocks() -> tuple[dict[str, list], dict[str, list], list, dict[str, lis
         for kind, spec in item.get("etc", {}).items():
             keys = {"ArchetypeID": item_id} if kind == "sentry" else {"OfflineID": item_id}
             etc[kind].append({**keys, "Name": item["name"], **spec})
-    return blocks, ewc, transforms, etc
+        if item.get("own"):  # behaviour written by us: src/DuoArsenal/Gadgets.cs
+            own.append({"id": item_id, **item["own"]})
+    return blocks, ewc, transforms, etc, own
 
 
 def dump(path: Path, data) -> None:
@@ -165,7 +173,7 @@ def main() -> None:
 
     manifest = json.loads((PACK / "manifest.json").read_text(encoding="utf-8"))
     version = manifest["version_number"]
-    blocks, ewc, transforms, etc = make_blocks()
+    blocks, ewc, transforms, etc, own = make_blocks()
     if STAGE.exists():
         shutil.rmtree(STAGE)
     data = STAGE / "data"
@@ -178,6 +186,7 @@ def main() -> None:
         if items:
             dump(data / "etc" / kind / f"{kind}.json", items)
     dump(data / "transforms.json", transforms)
+    dump(data / "gadgets.json", own)
 
     dll = BUILD / "plugin" / "DuoArsenal.dll" if args.data else build_plugin(version)
     shutil.copy2(dll, STAGE)

@@ -1,0 +1,24 @@
+{
+  "id": 47114,
+  "name": "Santonian Halligan",
+  "hud": "Инструмент спасателя",
+  "description": "Топор-лом пожарных. Двери и замки ломает почти втрое быстрее кувалды, замах сбивает с ног, а толчок задевает сразу всех перед тобой.",
+  "slot": "melee",
+  "role": "Вскрывать двери и замки, толчком держать группу",
+  "price": "Удар с замахом в корпус не убивает страйкера: надо бить в голову",
+  "meleeArchetype": {
+    "parent": 1,
+    "set": {
+      "ChargedAttackDamage": 17.0, "LightAttackDamage": 3.0,
+      "LightEnvironmentMulti": 8.0, "ChargedEnvironmentMulti": 9.0,
+      "LightStaggerMulti": 1.5, "ChargedStaggerMulti": 2.5, "PushDamageSphereRadius": 1.5,
+      "ChargedAttackStaminaCost": { "baseStaminaCostInCombat": 0.07, "baseStaminaCostOutOfCombat": 0.05 }
+    }
+  },
+  "category": { "parent": 14 },
+  "parts": {
+    "BaseItem": 100, "ItemFPSSettings": 13, "Pattern": 13, "Palette": 4, "DecalA": 18, "DecalB": 18,
+    "MeleeHeadPart": 7, "MeleeNeckPart": 4, "MeleeHandlePart": 6, "MeleePommelPart": 5
+  },
+  "compare": { "vanilla": [57, 27], "arsenality": [] }
+}
