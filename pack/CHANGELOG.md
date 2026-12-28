@@ -2,6 +2,13 @@
 
 Both players need the same version.
 
+## 0.12.0
+- Fixed: enemies no longer hit players through walls. For an arm strike the game only measures the distance from the hand to the player,
+  so giants and chargers could hit you right through a wall or after you had run around a corner.
+- Fixed: a shooter pressed against a wall no longer shoots through it, and a tongue does not reach you in its last moment
+  when you are already behind the wall.
+- The host decides this for both players. It can be switched off: `NoHitsThroughWalls` in `BepInEx/config/SLoSkady.DuoArsenal.cfg`.
+
 ## 0.11.0
 - New gadget: **Stalwart Siren**, a noise decoy. Awake enemies within 15 m run to it and beat it instead of you: about 25 seconds against
   six strikers on a full charge. Sleepers do not wake up. Bosses, flyers and enemies you have just wounded do not care about it.

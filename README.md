@@ -4,7 +4,8 @@ A mod setup for playing **GTFO** as a duo without bots, in private lobbies. Two 
 
 1. **Fixes**: a checked list of community mods that repair enemy sync, shooter projectiles and melee hits.
 2. **DuoArsenal**: our own pack of 13 guns, 2 melee weapons and 10 gadgets that is added on top of
-   [Arsenality](https://thunderstore.io/c/gtfo/p/W33B/Arsenality/) without changing it.
+   [Arsenality](https://thunderstore.io/c/gtfo/p/W33B/Arsenality/) without changing it. It also stops enemies from hitting players
+   through walls.
 
 The ready pack for r2modman is on the [releases page](https://github.com/SLoSkady/GTFO-GetToFixOnline/releases).
 Every player in the lobby needs the same version. Nothing here is published on Thunderstore.
@@ -27,7 +28,7 @@ Every player in the lobby needs the same version. Nothing here is published on T
 | Folder | What is inside |
 |---|---|
 | `data` | One file per item: numbers, parts, effects, design goals. The pack is built from these files |
-| `src/DuoArsenal` | BepInEx plugin (C#): adds the items to the game data in memory, own behaviour of the gadgets |
+| `src/DuoArsenal` | BepInEx plugin (C#): adds the items to the game data in memory, own behaviour of the gadgets, fix for hits through walls |
 | `pack` | Files for the r2modman package: manifest, icon, readme, changelog |
 | `tools` | Python scripts: build, balance table, test launch of the game, test bench plugin |
 | `docs/ru` | Notes in Russian: reports, decisions, checklists, the list for the second player |

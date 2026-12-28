@@ -166,6 +166,16 @@ public static class World
         Me.FPSCamera.SetLookDirection(look);
     }
 
+    /// <summary>Присесть или встать. В настройках игрока приседание может быть и переключателем, поэтому смотрим на результат.</summary>
+    public static IEnumerator Crouch(bool down)
+    {
+        for (int i = 0; i < 3 && Me.Locomotion.m_currentStateEnum == PlayerLocomotion.PLOC_State.Crouch != down; i++)
+        {
+            Keys.Tap(InputAction.Crouch, 4);
+            yield return 0.6f;
+        }
+    }
+
     /// <summary>Самая длинная ровная свободная линия от точки: тир для стрельбы на разных дистанциях.</summary>
     public static Vector3 LongestLine(Vector3 feet, out float length, int step = 5)
     {

@@ -28,7 +28,7 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - Sources are `data/guns|melee|gadgets/*.json`; ids 47100-47199, a gun keeps its concept number.
 - Test launch: `py -3 -I tools/run_game.py DuoArsenal-Dev --bench` in the background (window, silent, settings put back on exit), then
   `py -3 -I tools/bench/bench.py tools/bench/scripts/<script>.cs --timeout 60 -- args`: `lobby`, `drop` (repeat until ok), `range`, `fire`, `effects`,
-  `gadgets`, `shield`, `lure`, `hook`, `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
+  `gadgets`, `shield`, `lure`, `hook`, `walls` (enemy hits through walls, arguments at its top), `melee`, `view`, `third`, `partner_fire`, `second_player`, `sounds`, `quit`. One script at a time: they share the player.
 - The user tests with `tools/dev.cmd`. New version: raise it in `pack/manifest.json`, write `pack/CHANGELOG.md`, build, GitHub release with the zip.
 
 ## Traps already found
@@ -48,6 +48,11 @@ on top of Arsenality. User: SLoSkady (beginner). Talk Russian, short, explain wh
 - An enemy led by our own code needs `m_navMeshAgent.isStopped = false` when it is released, or it stands there forever.
 - A bot with its AI switched off is never downed, and a walking bot sets off mines: both once looked like broken gadgets.
 - `AIG_CourseNode.GetEnemiesInNodes(node, 1, list)` looks only into the same room, 2 adds the neighbours.
+- A ray that starts inside a solid collider does not see it: look for walls with `Physics.Linecast` in both directions (`FairHits.cs`).
+- `CharacterController.bounds` is wider than what enemy shots really hit (0.80 m against 0.60 m): measure such things by shooting.
+- The user's crouch key is a toggle: in bench scripts use `World.Crouch(bool)`, a held key leaves the player crouching.
+- `dotnet build` past `build_pack.py` leaves `src/DuoArsenal/obj` and the next build fails with CS0579: delete that folder.
+- ToolBugFix, already in the profiles, contains DoorEnemyFixUpdated (deprecated) and BioScannerFix: do not add them.
 - Test runs have the volume at 0 and the sound engine drops silent voices: a sound that "does not play" there proves nothing.
   Audio set 28 (flare gun) is empty, a gun with it is mute.
 

@@ -246,8 +246,7 @@ public static class Script
     private static IEnumerator Cover()
     {
         Vector3 way = World.LongestLine(World.Me.Position, out _), side = Vector3.Cross(Vector3.up, way), home = World.Me.Position;
-        Keys.Hold(InputAction.Crouch);
-        yield return 0.6f;
+        yield return World.Crouch(true);
         foreach (bool with in new[] { false, true })
         {
             if (with) yield return Spawn(World.Floor(home + way * 0.9f), way);
@@ -264,6 +263,6 @@ public static class Script
             foreach (EnemyAgent enemy in pack) World.Remove(enemy);
             yield return 1f;
         }
-        Keys.Release(InputAction.Crouch);
+        yield return World.Crouch(false);
     }
 }

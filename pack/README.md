@@ -13,6 +13,9 @@ To compare, find the line `DuoArsenal <version>, data <code>` in `BepInEx/LogOut
 | Melee | **Santonian Halligan** for doors and locks · **Kovac Pacifier** foam baton |
 | Tool | **Krieger D1 Sector** directional mine · **Stalwart Web M1** foam mine · **Autotek 12 PUP** compact sentry that does not hurt friends · **RAD Labs Vita** healing beacon · **Mechatronic Cache** turns tool charge into ammo · **D-tek Pulse** defibrillator · **D-tek Echo** sonar · **Kovac Bastion** folding shield that blocks a doorway · **Stalwart Siren** noise decoy for awake enemies · **MACO Grapnel** grappling hook |
 
+It also has one fix: enemies do not hit or shoot players through walls. The host decides it for everyone, the switch is
+`NoHitsThroughWalls` in `BepInEx/config/SLoSkady.DuoArsenal.cfg`.
+
 ## Installation
 
 1. Install the mods from the dependency list.

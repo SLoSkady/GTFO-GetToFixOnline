@@ -27,7 +27,7 @@
 **Profile folder**). В нем строка:
 
 ```
-[Message:DuoArsenal] DuoArsenal 0.11.0, data xxxxxxxx
+[Message:DuoArsenal] DuoArsenal 0.12.0, data xxxxxxxx
 ```
 
 Версия и восемь символов после `data` должны совпасть до знака. Если нет, у кого-то старый zip.
@@ -80,7 +80,7 @@
 | randomuserhi / [KillIndicatorFix](https://thunderstore.io/c/gtfo/p/randomuserhi/KillIndicatorFix/) | 0.2.1 |  |
 | randomuserhi / [ShooterBugFix](https://thunderstore.io/c/gtfo/p/randomuserhi/ShooterBugFix/) | 0.0.5 | добавлен на этапе 1 |
 | Shadsterwolf / [BrighterLights](https://thunderstore.io/c/gtfo/p/Shadsterwolf/BrighterLights/) | 1.1.0 | выключен, другу можно не ставить |
-| SLoSkady / DuoArsenal | 0.11.0 | **наш пак, ставится из zip** |
+| SLoSkady / DuoArsenal | 0.12.0 | **наш пак, ставится из zip** |
 | Talcazzar / [ColorEquipment](https://thunderstore.io/c/gtfo/p/Talcazzar/ColorEquipment/) | 1.0.0 |  |
 | tru0067 / [PierceBugFix](https://thunderstore.io/c/gtfo/p/tru0067/PierceBugFix/) | 1.2.2 |  |
 | W33B / [Arsenality](https://thunderstore.io/c/gtfo/p/W33B/Arsenality/) | 1.0.7 |  |
