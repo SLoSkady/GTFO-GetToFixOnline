@@ -4,9 +4,11 @@
   "hud": "Сонар",
   "description": "Ставится на пол и каждые пять секунд отмечает всех врагов в двадцати метрах, даже за стеной. Метки видят оба. Спящих не будит.",
   "slot": "tool",
+  "prototype": "Сонар",
+  "mechanics": "Свой код: раз в 5 с отмечает врагов в 20 м, в том числе за стенами",
   "role": "Разведка и стрельба через проем: видно, откуда идет волна и где спят",
-  "price": "Не наносит урона, заряда хватает примерно на три минуты",
-  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 14.0351, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "price": "Не наносит урона, заряда хватает на две-три минуты",
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 14.035, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
   "category": { "parent": 12 },
   "parts": {
     "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 10, "Palette": 11, "DecalA": 13, "DecalB": 14,

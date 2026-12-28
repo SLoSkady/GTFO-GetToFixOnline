@@ -47,6 +47,23 @@ internal static class Station
         return false;
     }
 
+    // У второго игрока предмет только показывает заряд, который прислал хост. Обычное обновление турели здесь падало бы
+    // с ошибкой каждый кадр: оно двигает свет сканера, а он у наших предметов выключен
+    [HarmonyPatch(typeof(SentryGunInstance), nameof(SentryGunInstance.UpdateClient)), HarmonyPrefix]
+    private static bool Receive(SentryGunInstance __instance)
+    {
+        Gadgets.Data data = Gadgets.Of(__instance.GearIDRange);
+        if (data == null || !data.OnFloor) return true;
+        Gadgets.Guard("Приём заряда " + data.Id, () =>
+        {
+            var sync = __instance.m_sync.Cast<SentryGunInstance_Sync>();
+            sync.UpdateClient();
+            pSentryGunSync_New last = sync.LastSyncData;
+            if (last.targetDir != Vector3.zero) __instance.m_ammo = last.ammo; // до первого сообщения хоста там одни нули
+        });
+        return false;
+    }
+
     private static void Serve(SentryGunInstance gun, Gadgets.Data data)
     {
         float percent = gun.CostOfBullet; // цена одного процента (для сонара: одного сигнала)

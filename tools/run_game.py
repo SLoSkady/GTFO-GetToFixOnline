@@ -3,6 +3,7 @@
 Usage:
     py -3 -I tools/run_game.py <profile name> [--until REGEX] [--max SECONDS] [--after SECONDS] [-- game args]
     py -3 -I tools/run_game.py DuoArsenal-Dev --bench     (stays open for tools/bench/bench.py, up to 3 hours)
+    py -3 -I tools/run_game.py DuoArsenal-Dev --play      (the same for a person: own settings and sound, no time limit; see tools/dev.py)
 
 While the game runs, test settings are used (window, no sound, 60 fps). The user's settings and favourite loadout files
 are saved before the start and put back after the exit, also when the script fails. Only the game process started here
@@ -102,10 +103,11 @@ def main() -> int:
     parser.add_argument("--max", type=float, default=100)
     parser.add_argument("--after", type=float, default=3)
     parser.add_argument("--bench", action="store_true")
+    parser.add_argument("--play", action="store_true")
     args = parser.parse_args(argv)
-    if args.bench:
+    if args.bench or args.play:
         extra += ["--bench", str(ROOT / ".work" / "bench")]
-        args.until, args.max, args.after = "BENCH QUIT", 3 * 3600, 0
+        args.until, args.max, args.after = "BENCH QUIT", 24 * 3600 if args.play else 3 * 3600, 0
 
     bepinex = PROFILES / args.profile / "BepInEx"
     target = bepinex / "core" / "BepInEx.Unity.IL2CPP.dll"
@@ -117,7 +119,8 @@ def main() -> int:
     log, player = bepinex / "LogOutput.log", SAVES / "Player.log"
     start_time = time.time()
     marker = re.compile(args.until)
-    test_settings_on()
+    if not args.play:
+        test_settings_on()
     process, found, how = None, None, "not started"
     try:
         process = subprocess.Popen(
@@ -142,7 +145,8 @@ def main() -> int:
         if process is not None and process.poll() is None:
             process.kill()
         time.sleep(1)
-        test_settings_off()
+        if not args.play:
+            test_settings_off()
 
     text = read(log)
     print(f"profile {args.profile}: marker {'FOUND: ' + found if found else 'NOT FOUND'} after {waited:.0f} s, game {how}")

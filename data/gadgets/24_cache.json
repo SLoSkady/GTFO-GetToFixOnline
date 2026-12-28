@@ -4,9 +4,11 @@
   "hud": "Патронный ящик",
   "description": "Превращает заряд инструмента в патроны. Встаньте рядом: ящик сам досыпает основное и специальное оружие, пока не опустеет.",
   "slot": "tool",
+  "prototype": "Патронный ящик",
+  "mechanics": "Свой код: 2 % запаса в секунду каждому в 2,5 м",
   "role": "Обменять наборы для инструментов на патроны, когда патронов не хватает",
   "price": "Занимает место турели, обмен невыгодный: набор для инструментов дает вдвое меньше патронов, чем патронный набор",
-  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 10.5264, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
+  "archetype": { "parent": 57, "set": { "Damage": 0.0, "CostOfBullet": 10.526, "DamageFalloff": [1, 2], "Sentry_DetectionMaxRange": 0.1 } },
   "category": { "parent": 12 },
   "parts": {
     "FireMode": 11, "BaseItem": 97, "ItemFPSSettings": 11, "AudioSetting": 2, "Pattern": 13, "Palette": 5, "DecalA": 18, "DecalB": 18,
