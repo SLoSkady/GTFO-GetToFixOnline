@@ -42,6 +42,25 @@ def vec2(value) -> tuple[float, float]:
     return (value["x"], value["y"]) if isinstance(value, dict) else (value[0], value[1])
 
 
+TEXTS = ("PublicName", "Description")  # the number of a game text or the text itself
+
+
+def same_type(key: str, old, value, where: str):
+    """The dump writes floats as 25.0 and whole numbers as 25. A wrong type does not just fail: the game closes at the start."""
+    if isinstance(old, bool) or isinstance(value, bool):
+        fits = isinstance(old, bool) and isinstance(value, bool)
+    elif isinstance(old, int) and key not in TEXTS:
+        fits = isinstance(value, (int, float)) and float(value).is_integer()
+        value = int(value) if fits else value
+    elif isinstance(old, float):
+        fits = isinstance(value, (int, float))
+    else:
+        fits = isinstance(value, type(old)) or (key in TEXTS and isinstance(value, (int, str)))
+    if not fits:
+        raise SystemExit(f"{where}: '{key}' is {type(old).__name__} in the game, {value!r} does not fit")
+    return value
+
+
 def merge(base: dict, change: dict, where: str) -> dict:
     """Vanilla block + our changes. A field the game does not know is a typo, so it stops the build."""
     result = copy.deepcopy(base)
@@ -50,9 +69,11 @@ def merge(base: dict, change: dict, where: str) -> dict:
             raise SystemExit(f"{where}: the game has no field '{key}'")
         old = result[key]
         if isinstance(old, dict) and {"x", "y"} <= set(old) and isinstance(value, list):
-            value = dict(zip("xyz", value))
+            value = {axis: float(number) for axis, number in zip("xyz", value, strict=False)}
         elif isinstance(old, dict) and isinstance(value, dict):
             value = merge(old, value, f"{where}.{key}")
+        else:
+            value = same_type(key, old, value, where)
         result[key] = value
     return result
 
