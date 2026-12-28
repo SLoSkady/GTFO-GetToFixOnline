@@ -26,6 +26,7 @@ BUILD = ROOT / ".work" / "build"
 STAGE = BUILD / "pack"
 ID_RANGE = range(47100, 47200)  # checked against the game, Arsenality and every mod of the profile; must stay below 65536
 AUTHOR = "SLoSkady"
+TEXTS = ("manifest.json", "icon.png", "README.md", "CHANGELOG.md")
 
 
 def transform(item_id: int, name: str, parts: dict) -> dict:
@@ -161,6 +162,38 @@ def install(profile: str, manifest: dict) -> None:
     print(f"{profile}: {full} {manifest['version_number']}")
 
 
+def installed_by_r2modman(names: list[str]) -> set[str]:
+    """Where "Import local mod" puts the files of a zip, relative to the folder of the mod. Rules read from r2modman 3.2.22:
+    a folder named like one of its rules is copied as it is, files of any other folder all land in one heap."""
+    rules = {"plugins", "core", "patchers", "monomod", "config", "gamedata", "assets"}
+    placed = []
+    for name in names:
+        *folders, file = name.split("/")
+        at = next((i for i, folder in enumerate(folders) if folder.lower() in rules), None)
+        if at is None:
+            placed.append(file)
+        elif folders[at].lower() == "plugins":
+            placed.append("/".join(folders[at + 1:] + [file]))
+        else:
+            raise SystemExit(f"{name}: r2modman would not put this file into the plugin folder")
+    if len(set(placed)) != len(placed):
+        raise SystemExit("Two files of the zip would get the same place in the profile")
+    return set(placed)
+
+
+def make_zip(target: Path) -> None:
+    """The plugin and its data go into "plugins", the texts and the icon stay in the root, as Thunderstore wants them."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    files = {p.relative_to(STAGE).as_posix(): p for p in sorted(STAGE.rglob("*")) if p.is_file()}
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as pack:
+        for name, file in files.items():
+            pack.write(file, name if name in TEXTS else f"plugins/{name}")
+        names = pack.namelist()
+    if installed_by_r2modman(names) != set(files):
+        raise SystemExit("r2modman would install the zip differently from this script")
+    print(f"zip: {target} ({target.stat().st_size // 1024} KB, sha256 {hashlib.sha256(target.read_bytes()).hexdigest()[:16]})")
+
+
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
@@ -191,7 +224,7 @@ def main() -> None:
     dll = BUILD / "plugin" / "DuoArsenal.dll" if args.data else build_plugin(version)
     shutil.copy2(dll, STAGE)
     check_icon(PACK / "icon.png")
-    for name in ("manifest.json", "icon.png", "README.md", "CHANGELOG.md"):
+    for name in TEXTS:
         shutil.copy2(PACK / name, STAGE)
     print(f"DuoArsenal {version}: " + ", ".join(f"{kind} {len(items)}" for kind, items in blocks.items()))
 
@@ -199,12 +232,7 @@ def main() -> None:
     if args.dev:
         return
     install("DuoArsenal", manifest)
-    target = ROOT / ".work" / "release" / f"{AUTHOR}-{manifest['name']}-{version}.zip"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as pack:
-        for file in sorted(p for p in STAGE.rglob("*") if p.is_file()):
-            pack.write(file, file.relative_to(STAGE).as_posix())
-    print(f"zip: {target} ({target.stat().st_size // 1024} KB, sha256 {hashlib.sha256(target.read_bytes()).hexdigest()[:16]})")
+    make_zip(ROOT / ".work" / "release" / f"{AUTHOR}-{manifest['name']}-{version}.zip")
 
 
 if __name__ == "__main__":
